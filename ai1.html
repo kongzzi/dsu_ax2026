@@ -403,33 +403,36 @@
                 <!-- 우측 설명 카드 상세 정보 -->
                 <div class="col-span-8 bg-brand-panelBg border border-neutral-800 rounded-2xl p-6 flex flex-col justify-between">
                     <div id="tool-detail-content" class="space-y-4">
-                        <!-- 기본값: Claude 정보 -->
+                        <!-- 기본값: Claude 정보 (2026.7 최신 기준 반영) -->
                         <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
-                            <h3 class="text-2xl font-black text-brand-lime">Claude 3.5 Sonnet / Project</h3>
+                            <div>
+                                <h3 class="text-2xl font-black text-brand-lime">Claude (Anthropic)</h3>
+                                <p class="text-[11px] text-neutral-400 mt-1 font-mono">최신 모델: Claude Fable 5 (2026.6), Claude Sonnet 5, Claude Opus 4.8</p>
+                            </div>
                             <span class="text-xs text-neutral-400 bg-neutral-800 px-2 py-1 rounded font-mono">Anthropic</span>
                         </div>
-                        <p class="text-sm text-neutral-300 leading-relaxed">
-                            매우 자연스러운 인간 친화적 문체를 구사하며, 공문체 작성, 안내문 생성, 민원 대답 작성 등에 최상의 성능을 냅니다. 특히 수백 페이지의 대학 학사 규정이나 분석 문서를 단숨에 넣어 해석하는 장문 요약 분야에서 타 도구를 압도합니다.
+                        <p class="text-sm text-neutral-300 leading-relaxed font-light">
+                            긴 문서 처리(최대 100만 토큰)와 자연스러운 한국어 문어체 작성이 매우 뛰어납니다. 특히 'Project' 기능을 사용해 학칙 파일과 규범 안내 사항, 업무용 가이드라인을 담은 일관된 전용 가상 비서 상설실을 만드는 데 최적화되어 있습니다.
                         </p>
                         <div class="grid grid-cols-2 gap-4 text-xs mt-2">
                             <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
-                                <p class="text-brand-lime font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 대표적 장점</p>
-                                <p class="text-neutral-400">구조적 보고서 기획, 매끄러운 국문 작성, 상설 업무용 Project 작업공간 제공</p>
+                                <p class="text-brand-lime font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 대표적 강점</p>
+                                <p class="text-neutral-400">긴 문서 처리(100만 토큰), 자연스러운 한국어 문어체, 스타일 일치 지킴이 Project 환경</p>
                             </div>
                             <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
-                                <p class="text-amber-500 font-bold mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i> 약점 / 제약</p>
-                                <p class="text-neutral-400">자체 이미지 및 영상 생성 엔진 부재, 무료 계정 사용량 한도가 타사 대비 빡빡함</p>
+                                <p class="text-brand-lime font-bold mb-1"><i class="fa-solid fa-graduation-cap mr-1"></i> 대학 업무 적합 사례</p>
+                                <p class="text-neutral-400">공문·안내문·회의록 작성 조력, 복잡한 장문 보고서 및 학칙 규정집 분석</p>
                             </div>
                         </div>
                     </div>
                     <div id="tool-summary-footer" class="p-3 bg-brand-lime/10 border-l-4 border-brand-lime rounded text-xs text-brand-lime font-bold">
-                        💡 요약: 한국어 보고서 문체 다듬기, 회의록 정리, 기획안 뼈대 작성을 위한 최고의 사무 비서
+                        💡 요약: 결과 품질의 80%는 프롬프트 설계법에서 결정됩니다. 한국어 품질과 Project 기능이 뛰어난 Claude가 오늘 마스터과정의 핵심 교구입니다.
                     </div>
                 </div>
             </div>
 
             <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
-                <span>* 2026년 상반기 최신 모델 기준의 특성 정보 비교입니다.</span>
+                <span class="text-red-400/95 font-medium"><i class="fa-solid fa-circle-exclamation mr-1"></i> ⚠️ AI 모델은 수개월 주기로 업데이트됩니다. 버전이 바뀌어도 핵심 강점과 용도를 보고 도구를 선택하십시오.</span>
                 <span>Claude Sonnet 우선 적용</span>
             </div>
         </div>
@@ -1091,25 +1094,28 @@
                 
                 detail.innerHTML = `
                     <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
-                        <h3 class="text-2xl font-black text-brand-lime">Claude 3.5 Sonnet / Project</h3>
+                        <div>
+                            <h3 class="text-2xl font-black text-brand-lime">Claude (Anthropic)</h3>
+                            <p class="text-[11px] text-neutral-400 mt-1 font-mono">최신 모델: Claude Fable 5 (2026.6), Claude Sonnet 5, Claude Opus 4.8</p>
+                        </div>
                         <span class="text-xs text-neutral-400 bg-neutral-800 px-2 py-1 rounded font-mono">Anthropic</span>
                     </div>
-                    <p class="text-sm text-neutral-300 leading-relaxed">
-                        매우 자연스러운 인간 친화적 문체를 구사하며, 공문체 작성, 안내문 생성, 민원 대답 작성 등에 최상의 성능을 냅니다. 특히 수백 페이지의 대학 학사 규정이나 분석 문서를 단숨에 넣어 해석하는 장문 요약 분야에서 타 도구를 압도합니다.
+                    <p class="text-sm text-neutral-300 leading-relaxed font-light">
+                        긴 문서 처리(최대 100만 토큰)와 자연스러운 한국어 문어체 작성이 매우 뛰어납니다. 특히 'Project' 기능을 사용해 학칙 파일과 규범 안내 사항, 업무용 가이드라인을 담은 일관된 전용 가상 비서 상설실을 만드는 데 최적화되어 있습니다.
                     </p>
                     <div class="grid grid-cols-2 gap-4 text-xs mt-2">
                         <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
-                            <p class="text-brand-lime font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 대표적 장점</p>
-                            <p class="text-neutral-400">구조적 보고서 기획, 매끄러운 국문 작성, 상설 업무용 Project 작업공간 제공</p>
+                            <p class="text-brand-lime font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 대표적 강점</p>
+                            <p class="text-neutral-400">긴 문서 처리(100만 토큰), 자연스러운 한국어 문어체, 스타일 일치 지킴이 Project 환경</p>
                         </div>
                         <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
-                            <p class="text-amber-500 font-bold mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i> 약점 / 제약</p>
-                            <p class="text-neutral-400">자체 이미지 및 영상 생성 엔진 부재, 무료 계정 사용량 한도가 타사 대비 빡빡함</p>
+                            <p class="text-brand-lime font-bold mb-1"><i class="fa-solid fa-graduation-cap mr-1"></i> 대학 업무 적합 사례</p>
+                            <p class="text-neutral-400">공문·안내문·회의록 작성 조력, 복잡한 장문 보고서 및 학칙 규정집 분석</p>
                         </div>
                     </div>
                 `;
                 summary.className = "p-3 bg-brand-lime/10 border-l-4 border-brand-lime rounded text-xs text-brand-lime font-bold";
-                summary.innerHTML = "💡 요약: 한국어 보고서 문체 다듬기, 회의록 정리, 기획안 뼈대 작성을 위한 최고의 사무 비서";
+                summary.innerHTML = "💡 요약: 결과 품질의 80%는 프롬프트 설계법에서 결정됩니다. 한국어 품질과 Project 기능이 뛰어난 Claude가 오늘 마스터과정의 핵심 교구입니다.";
                 
             } else if (tool === 'chatgpt') {
                 btnChatgpt.className = "flex items-center gap-4 p-4 rounded-xl text-left border-2 border-emerald-500 bg-emerald-500/5 transition-all";
@@ -1118,25 +1124,28 @@
                 
                 detail.innerHTML = `
                     <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
-                        <h3 class="text-2xl font-black text-emerald-400">ChatGPT (GPT-4o)</h3>
+                        <div>
+                            <h3 class="text-2xl font-black text-emerald-400">ChatGPT (OpenAI)</h3>
+                            <p class="text-[11px] text-neutral-400 mt-1 font-mono">최신 모델: GPT-5.6 (2026.7) — Sol(최고성능)·Terra(균형)·Luna(속도) 3종</p>
+                        </div>
                         <span class="text-xs text-neutral-400 bg-neutral-800 px-2 py-1 rounded font-mono">OpenAI</span>
                     </div>
-                    <p class="text-sm text-neutral-300 leading-relaxed">
-                        전 세계 사용자층이 가장 두터운 대표적 AI 비서입니다. 방대한 GPT Store 플러그인과 외부 기능을 연동하는 연동성에서 최강의 성능을 나타냅니다. 코딩, 단순 아이디어 확장, 데이터 표 분석에 이르기까지 전방위로 무난하게 우수합니다.
+                    <p class="text-sm text-neutral-300 leading-relaxed font-light">
+                        2026년 7월에 출시된 최신 GPT-5.6 엔진은 비즈니스 추론 전용 최고 성능 등급인 Sol(태양), 범용 밸런스 등급인 Terra(지구), 신속 탐색 처리용 등급인 Luna(달) 3종 포지션으로 구성되어 있으며, 고품질 미디어 생성과 광활한 플러그인 생태계를 갖추고 있습니다.
                     </p>
                     <div class="grid grid-cols-2 gap-4 text-xs mt-2">
                         <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
-                            <p class="text-emerald-400 font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 대표적 장점</p>
-                            <p class="text-neutral-400">DALL-E3 기반 고품질 이미지 생성, 데이터 코딩 가상 샌드박스 탑재, 압도적인 무료 등급 접근성</p>
+                            <p class="text-emerald-400 font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 대표적 강점</p>
+                            <p class="text-neutral-400">DALL-E 기반 고해상도 이미지 생성, 다양한 부가 보충 기능, 가장 방대한 파트너 에코시스템</p>
                         </div>
                         <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
-                            <p class="text-amber-500 font-bold mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i> 약점 / 제약</p>
-                            <p class="text-neutral-400">Claude 대비 장문 기억 용량(컨텍스트 윈도우)이 짧고 다소 규격화된 기계식 작문 투 성향</p>
+                            <p class="text-emerald-400 font-bold mb-1"><i class="fa-solid fa-graduation-cap mr-1"></i> 대학 업무 적합 사례</p>
+                            <p class="text-neutral-400">창조적인 수업 아이디어 브레인스토밍 발산, 시각 자료 보충 및 이미지가 필요한 과업</p>
                         </div>
                     </div>
                 `;
                 summary.className = "p-3 bg-emerald-500/10 border-l-4 border-emerald-500 rounded text-xs text-emerald-400 font-bold";
-                summary.innerHTML = "💡 요약: 전방위 다양한 기능과 이미지 생성이 필요한 범용 비서 업무에 최적";
+                summary.innerHTML = "💡 요약: 이미지 제작 및 플러그인 연동을 기반으로 한 다방면의 창의적 업무에 우수";
                 
             } else if (tool === 'gemini') {
                 btnGemini.className = "flex items-center gap-4 p-4 rounded-xl text-left border-2 border-blue-500 bg-blue-500/5 transition-all";
@@ -1145,25 +1154,28 @@
                 
                 detail.innerHTML = `
                     <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
-                        <h3 class="text-2xl font-black text-blue-400">Gemini 1.5 Pro</h3>
+                        <div>
+                            <h3 class="text-2xl font-black text-blue-400">Gemini (Google)</h3>
+                            <p class="text-[11px] text-neutral-400 mt-1 font-mono">최신 모델: Gemini 3.1 Pro, Gemini 3.5 Flash (3.5 Pro 출시 예정)</p>
+                        </div>
                         <span class="text-xs text-neutral-400 bg-neutral-800 px-2 py-1 rounded font-mono">Google</span>
                     </div>
-                    <p class="text-sm text-neutral-300 leading-relaxed">
-                        구글 검색 인프라가 실시간으로 결합되어 최신 학보, 논문, 실시간 일정을 가장 정밀하게 서칭합니다. 또한 업계에서 유일하게 최대 200만 토큰의 비디오, 이미지, 텍스트 통합 분석이 가능한 혁신적인 멀티모달 최강자입니다.
+                    <p class="text-sm text-neutral-300 leading-relaxed font-light">
+                        실시간 구글 검색과 직접 연결되어 최신 사실 조사 속도와 실재 정확도가 강합니다. 텍스트, 비디오, 음성 데이터를 동시에 분석하는 완전한 멀티미디어 분석에 강하며, 지메일 및 구글 드라이브(Workspace)와의 연동도 직접 수월하게 이루어집니다.
                     </p>
                     <div class="grid grid-cols-2 gap-4 text-xs mt-2">
                         <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
-                            <p class="text-blue-400 font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 대표적 장점</p>
-                            <p class="text-neutral-400">실시간 최신 인터넷 정보 정확 수집, Google Workspace(지메일/문서) 완벽 직접 연동</p>
+                            <p class="text-blue-400 font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 대표적 강점</p>
+                            <p class="text-neutral-400">실시간 구글 검색 결합 최신 정보 파악, 완전한 고속 멀티모달, Google Workspace 직접 상호작용</p>
                         </div>
                         <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
-                            <p class="text-amber-500 font-bold mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i> 약점 / 제약</p>
-                            <p class="text-neutral-400">고난이도의 프로그래밍 제어 로직이나 지침 연속 이행 시 Claude 대비 답변 정밀도 미약</p>
+                            <p class="text-blue-400 font-bold mb-1"><i class="fa-solid fa-graduation-cap mr-1"></i> 대학 업무 적합 사례</p>
+                            <p class="text-neutral-400">검색이 긴밀하게 요구되는 학사 통계 조사 업무, 최신 트렌드 분석 및 외부 리서치 프로젝트</p>
                         </div>
                     </div>
                 `;
                 summary.className = "p-3 bg-blue-500/10 border-l-4 border-blue-500 rounded text-xs text-blue-400 font-bold";
-                summary.innerHTML = "💡 요약: 구글 검색을 통한 최신 시장 조사 및 구글 에코시스템(드라이브/메일) 연동에 최고";
+                summary.innerHTML = "💡 요약: 최신 인터넷 서칭 검색과 구글 학제 문서 에코시스템 협업 연동에 매우 우수함";
             }
         }
 
