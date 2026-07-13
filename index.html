@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="정문주 교수의 생성형 AI 활용 강의를 한곳에서 만나보세요.">
+  <title>생성형 AI 활용 강의 | 정문주 교수</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&amp;family=Noto+Sans+KR:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #26314a;
+      --muted: #6f7890;
+      --purple: #7768d8;
+      --purple-deep: #5c4fc1;
+      --lavender: #eeeafe;
+      --pink: #ffe7ef;
+      --mint: #dcf7ec;
+      --sky: #e5f3ff;
+      --cream: #fff8df;
+      --line: rgba(83, 76, 132, 0.13);
+      --shadow: 0 24px 70px rgba(85, 75, 138, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Noto Sans KR", sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(255, 220, 233, 0.82), transparent 25rem),
+        radial-gradient(circle at 92% 18%, rgba(218, 244, 255, 0.9), transparent 28rem),
+        radial-gradient(circle at 78% 92%, rgba(223, 248, 235, 0.9), transparent 26rem),
+        #fbfaff;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+    }
+
+    .page::before,
+    .page::after {
+      position: absolute;
+      z-index: -1;
+      border-radius: 999px;
+      content: "";
+      filter: blur(2px);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .page::before {
+      top: 11rem;
+      left: -5rem;
+      width: 12rem;
+      height: 12rem;
+      background: var(--cream);
+    }
+
+    .page::after {
+      right: -4rem;
+      bottom: 7rem;
+      width: 10rem;
+      height: 10rem;
+      background: var(--lavender);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(119, 104, 216, 0.18);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 24px rgba(94, 77, 160, 0.12);
+      color: var(--purple);
+      font-size: 18px;
+    }
+
+    .header-note {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 64px;
+      align-items: center;
+      padding: 72px 0 88px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 22px;
+      padding: 8px 13px;
+      border: 1px solid rgba(119, 104, 216, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--purple-deep);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9c8ff1;
+      box-shadow: 0 0 0 5px rgba(156, 143, 241, 0.12);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 5.8vw, 70px);
+      font-weight: 900;
+      letter-spacing: -0.065em;
+      line-height: 1.13;
+      word-break: keep-all;
+    }
+
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(105deg, #7867d9 0%, #ae6fae 53%, #dd8e9f 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin: 25px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 1.7vw, 19px);
+      line-height: 1.85;
+      word-break: keep-all;
+    }
+
+    .profile {
+      position: relative;
+      padding: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.64);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .profile::before {
+      position: absolute;
+      top: -13px;
+      right: 27px;
+      width: 52px;
+      height: 26px;
+      border-radius: 6px;
+      background: rgba(255, 225, 237, 0.82);
+      content: "";
+      transform: rotate(4deg);
+    }
+
+    .profile-label {
+      margin: 0 0 7px;
+      color: #958ca8;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .profile h2 {
+      margin: 0 0 10px;
+      font-size: 27px;
+      letter-spacing: -0.04em;
+    }
+
+    .profile h2 + p {
+      margin: 0 0 17px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .profile-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--purple-deep);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .profile-email:hover {
+      color: #a05f95;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .profile-email:focus-visible {
+      border-radius: 4px;
+      outline: 3px solid rgba(119, 104, 216, 0.22);
+      outline-offset: 4px;
+    }
+
+    .courses {
+      padding: 10px 0 96px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 27px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 38px);
+      letter-spacing: -0.055em;
+    }
+
+    .course-count {
+      color: #959bad;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .course-card {
+      position: relative;
+      display: flex;
+      min-height: 354px;
+      flex-direction: column;
+      padding: 29px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 14px 44px rgba(83, 74, 134, 0.08);
+    }
+
+    a.course-card {
+      text-decoration: none;
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    a.course-card:hover {
+      border-color: rgba(119, 104, 216, 0.29);
+      box-shadow: 0 24px 60px rgba(83, 74, 134, 0.16);
+      transform: translateY(-7px);
+    }
+
+    a.course-card:focus-visible {
+      outline: 4px solid rgba(119, 104, 216, 0.25);
+      outline-offset: 4px;
+    }
+
+    .course-card::after {
+      position: absolute;
+      z-index: 0;
+      right: -70px;
+      bottom: -88px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--lavender), rgba(255, 231, 239, 0.56));
+      content: "";
+    }
+
+    .course-card.upcoming::after {
+      background: linear-gradient(145deg, var(--mint), var(--sky));
+    }
+
+    .card-top,
+    .course-card h3,
+    .course-description,
+    .card-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 43px;
+    }
+
+    .number {
+      color: rgba(78, 69, 122, 0.18);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--lavender);
+      color: var(--purple-deep);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .badge::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+    }
+
+    .badge.soon {
+      background: var(--mint);
+      color: #347c68;
+    }
+
+    .course-card h3 {
+      max-width: 440px;
+      margin: 0 0 17px;
+      font-size: clamp(23px, 2.5vw, 30px);
+      letter-spacing: -0.052em;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .course-description {
+      max-width: 440px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 28px;
+    }
+
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--purple-deep);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .arrow {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--purple);
+      color: white;
+      font-size: 16px;
+      transition: transform 220ms ease;
+    }
+
+    a.course-card:hover .arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .waiting-note {
+      color: #78a597;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 28px 0 38px;
+      border-top: 1px solid var(--line);
+      color: #9398a9;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .wrap {
+        width: min(100% - 28px, 600px);
+      }
+
+      header {
+        padding: 20px 0;
+      }
+
+      .header-note {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 42px;
+        padding: 52px 0 70px;
+      }
+
+      .profile {
+        padding: 27px;
+      }
+
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .course-card {
+        min-height: 340px;
+      }
+
+      .course-count {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="wrap">
+      <a class="brand" href="#top" aria-label="생성형 AI 활용 강의 홈">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI Learning Studio</span>
+      </a>
+      <span class="header-note">배우고 · 만들고 · 바로 활용하는 AI</span>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> GENERATIVE AI COURSE</p>
+          <h1 id="page-title">
+            생성형 AI를<br>
+            <span class="gradient-text">나의 가능성</span>으로
+          </h1>
+          <p class="hero-copy">
+            복잡한 기술 설명보다, 오늘 바로 써먹을 수 있는 방법을 배웁니다.<br>
+            업무와 수업, 학습을 더 가볍고 똑똑하게 바꾸는 실전형 강의 모음입니다.
+          </p>
+        </div>
+
+        <aside class="profile" aria-label="강사 소개">
+          <p class="profile-label">Instructor</p>
+          <h2>정문주 교수</h2>
+          <p>동서대학교<br>소프트웨어융합대학 초빙교수</p>
+          <a class="profile-email" href="mailto:mayfour@gmail.com" aria-label="정문주 교수에게 이메일 보내기">
+            <span aria-hidden="true">✉</span> mayfour@gmail.com
+          </a>
+        </aside>
+      </section>
+
+      <section class="courses wrap" aria-labelledby="course-list-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Course Collection</p>
+            <h2 id="course-list-title">지금 만날 수 있는 강의</h2>
+          </div>
+          <span class="course-count">1개의 강의 · 새로운 강의 준비 중</span>
+        </div>
+
+        <div class="course-grid">
+          <a class="course-card" href="ai1.html" target="_blank" rel="noopener noreferrer" aria-label="생성형 AI 기반 나만의 업무·수업·학습 비서 만들기 강의 새 창에서 열기">
+            <div class="card-top">
+              <span class="number">01</span>
+              <span class="badge">수강 가능</span>
+            </div>
+            <h3>생성형 AI 기반 나만의<br>업무·수업·학습 비서 만들기</h3>
+            <p class="course-description">생성형 AI를 나에게 꼭 맞는 실용적인 비서로 설계하고, 반복되는 일을 더 효율적으로 해결하는 방법을 배웁니다.</p>
+            <div class="card-footer">
+              <span class="card-action">강의 시작하기 <span aria-hidden="true">새 창</span></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+
+          <article class="course-card upcoming" aria-label="준비 중인 강의">
+            <div class="card-top">
+              <span class="number">02</span>
+              <span class="badge soon">준비 중</span>
+            </div>
+            <h3>AI로 문서·자료·콘텐츠를 빠르게 만드는 실전 AX 워크플로우</h3>
+            <p class="course-description">아이디어부터 문서, 발표 자료, 콘텐츠 완성까지. AI와 함께 더 빠르고 일관되게 결과물을 만드는 실전 흐름을 익힙니다.</p>
+            <div class="card-footer">
+              <span class="waiting-note">곧 공개됩니다</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">© 2026 정문주 · Generative AI Course Collection</div>
+    </footer>
+  </div>
+</body>
+</html>

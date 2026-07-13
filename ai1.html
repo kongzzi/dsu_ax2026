@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="ko" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>생성형 AI 완벽 활용 가이드 - 정문주 교수</title>
+    <!-- Tailwind CSS & FontAwesome CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            lime: '#deff9a',
+                            darkBg: '#0a0a0a',
+                            panelBg: '#151515',
+                            accent: '#3bf585',
+                            muted: '#a3a3a3'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        mono: ['Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Urbanist:wght@600;700;800;900&display=swap');
+        
+        html {
+            font-size: 17.2px; /* 기본 16px 대비 약 7.5% 확대하여 전체 슬라이드 가독성을 조화롭게 밸런싱 */
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #050505;
+            overflow: hidden;
+        }
+        
+        .slide {
+            display: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .urbanist {
+            font-family: 'Urbanist', sans-serif;
+        }
+
+        /* 스크롤바 미려하게 다듬기 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #deff9a;
+        }
+
+        /* 라이트 모드 */
+        [data-theme="light"] body {
+            background-color: #eef2f7;
+            color: #263248;
+        }
+
+        [data-theme="light"] .bg-brand-darkBg { background-color: #fbfcfe !important; }
+        [data-theme="light"] .bg-brand-panelBg { background-color: #f1f4f8 !important; }
+        [data-theme="light"] .bg-black\/60 { background-color: rgba(226, 232, 240, 0.88) !important; }
+        [data-theme="light"] .bg-black\/50 { background-color: rgba(226, 232, 240, 0.78) !important; }
+        [data-theme="light"] .bg-black\/40 { background-color: rgba(226, 232, 240, 0.66) !important; }
+        [data-theme="light"] .bg-black\/30 { background-color: rgba(226, 232, 240, 0.52) !important; }
+        [data-theme="light"] .bg-neutral-900,
+        [data-theme="light"] .bg-neutral-900\/60,
+        [data-theme="light"] .bg-neutral-900\/40 { background-color: #e9eef4 !important; }
+        [data-theme="light"] .bg-neutral-800 { background-color: #dbe3ed !important; }
+        [data-theme="light"] .bg-neutral-700 { background-color: #cbd5e1 !important; }
+
+        [data-theme="light"] .text-slate-100 { color: #182235 !important; }
+        [data-theme="light"] .text-slate-200 { color: #263248 !important; }
+        [data-theme="light"] .text-slate-300 { color: #35435a !important; }
+        [data-theme="light"] .text-slate-400 { color: #56657a !important; }
+        [data-theme="light"] .text-neutral-300 { color: #344258 !important; }
+        [data-theme="light"] .text-neutral-400 { color: #5b687b !important; }
+        [data-theme="light"] .text-neutral-500 { color: #718096 !important; }
+        [data-theme="light"] .text-neutral-600 { color: #7e8a9b !important; }
+        [data-theme="light"] .text-brand-lime { color: #47771f !important; }
+        [data-theme="light"] .text-brand-accent { color: #087a45 !important; }
+
+        [data-theme="light"] .border-neutral-900 { border-color: #dce3ec !important; }
+        [data-theme="light"] .border-neutral-800,
+        [data-theme="light"] .border-neutral-800\/80,
+        [data-theme="light"] .border-neutral-800\/60 { border-color: #d2dbe6 !important; }
+        [data-theme="light"] .border-neutral-700 { border-color: #c2cedc !important; }
+        [data-theme="light"] .border-neutral-600 { border-color: #aebccc !important; }
+        [data-theme="light"] .border-brand-lime,
+        [data-theme="light"] .border-brand-lime\/40,
+        [data-theme="light"] .border-brand-lime\/30,
+        [data-theme="light"] .border-brand-lime\/20 { border-color: rgba(93, 137, 46, 0.42) !important; }
+
+        [data-theme="light"] input,
+        [data-theme="light"] textarea,
+        [data-theme="light"] select {
+            color: #263248;
+        }
+
+        [data-theme="light"] ::-webkit-scrollbar-track { background: #e7ecf2; }
+        [data-theme="light"] ::-webkit-scrollbar-thumb { background: #b9c4d1; }
+
+        .theme-toggle {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 60;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 13px;
+            border: 1px solid #333;
+            border-radius: 999px;
+            background: rgba(21, 21, 21, 0.92);
+            color: #e5e7eb;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .theme-toggle:hover { transform: translateY(-2px); }
+        .theme-toggle:focus-visible {
+            outline: 3px solid rgba(222, 255, 154, 0.5);
+            outline-offset: 3px;
+        }
+
+        [data-theme="light"] .theme-toggle {
+            border-color: #d5dde8;
+            background: rgba(255, 255, 255, 0.94);
+            color: #35435a;
+            box-shadow: 0 10px 30px rgba(61, 76, 99, 0.14);
+        }
+
+        @media (max-width: 900px), (max-height: 760px) {
+            .theme-toggle {
+                top: 8px;
+                right: 8px;
+                padding: 8px 10px;
+            }
+            .theme-toggle-label { display: none; }
+        }
+    </style>
+
+    <script>
+        try {
+            document.documentElement.dataset.theme = localStorage.getItem('ai1-theme') || 'dark';
+        } catch (error) {
+            document.documentElement.dataset.theme = 'dark';
+        }
+    </script>
+</head>
+<body class="h-full flex items-center justify-center text-slate-100 selection:bg-brand-lime selection:text-black">
+
+    <button id="theme-toggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="라이트 모드로 전환" aria-pressed="false">
+        <i id="theme-toggle-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
+        <span id="theme-toggle-label" class="theme-toggle-label">라이트 모드</span>
+    </button>
+
+    <!-- 글로벌 토스트 알림창 (alert() 대체용 안전 설계) -->
+    <div id="global-toast" class="fixed top-8 left-1/2 -translate-x-1/2 bg-neutral-900 border border-brand-lime/30 text-brand-lime text-sm font-bold px-6 py-3 rounded-2xl shadow-2xl z-50 flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none transform -translate-y-2">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">메시지가 복사되었습니다.</span>
+    </div>
+
+    <!-- 메인 슬라이드 컨테이너 (16:9 비율 고정 및 반응형 최대 크기) -->
+    <div class="relative w-full max-w-[1280px] h-[720px] bg-brand-darkBg border border-neutral-800 rounded-3xl shadow-2xl flex flex-col justify-between overflow-hidden p-12 z-10">
+        
+        <!-- 백그라운드 그라디언트 오버레이 -->
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-lime/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-brand-accent/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <!-- ------------------ SLIDE 1: Title Slide ------------------ -->
+        <div id="slide-1" class="slide active flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-start">
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold uppercase bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20">Course Intro</span>
+                <span class="text-sm text-neutral-500 font-medium">2026. 07. 14</span>
+            </div>
+            
+            <div class="my-auto space-y-6">
+                <div class="inline-block bg-brand-lime/10 border border-brand-lime/20 px-4 py-1.5 rounded-full text-brand-lime text-lg font-bold animate-pulse">
+                    맞춤형 업무·수업·학습 비서 설계 실습
+                </div>
+                <h1 class="text-6xl font-black tracking-tight leading-tight">
+                    생성형 AI 기반 나만의 <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-lime to-brand-accent">업무·수업·학습 비서</span> 만들기
+                </h1>
+                <p class="text-xl text-neutral-400 font-light max-w-2xl">
+                    Claude를 활용한 맞춤형 AI 비서 설계와 실전 프롬프트 활용 가이드
+                </p>
+            </div>
+            
+            <div class="flex justify-between items-end border-t border-neutral-800/60 pt-6">
+                <div>
+                    <p class="text-sm text-neutral-500">강사 / 초빙교수</p>
+                    <p class="text-lg font-bold text-slate-200">정문주 <span class="text-sm text-neutral-400 font-normal ml-2">(동서대학교 소프트웨어융합대학 초빙교수)</span></p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-neutral-500 font-mono">Prerequisites</p>
+                    <p class="text-sm text-brand-lime font-semibold">노트북, Claude 무료/유료 계정</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 2: 수업의 약속 (Interactive Checklist) ------------------ -->
+        <div id="slide-2" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-extrabold text-neutral-300">오늘 강의의 핵심 약속</h2>
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20 uppercase">Our Promise</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8 my-auto items-center">
+                <!-- 좌측 가이드 문구 -->
+                <div class="col-span-5 space-y-4">
+                    <div class="text-5xl font-black text-brand-lime urbanist">01</div>
+                    <h3 class="text-3xl font-bold text-slate-100">결과를 직접 <br>가지고 갑니다</h3>
+                    <p class="text-base text-neutral-400 leading-relaxed">
+                        단순 이론 습득을 넘어, 오늘 수업이 끝나면 내 업무에 바로 투입할 전담 비서와 실행 계획을 완벽하게 세팅합니다.
+                    </p>
+                </div>
+
+                <!-- 우측 인터랙티브 약속 체크리스트 -->
+                <div class="col-span-7 bg-brand-panelBg border border-neutral-800 rounded-2xl p-6 space-y-4">
+                    <p class="text-sm text-neutral-400 mb-2 font-medium"><i class="fa-solid fa-square-check mr-2 text-brand-lime"></i>오늘 수업의 약속 3가지를 체크하여 동참해 주세요!</p>
+                    
+                    <div onclick="togglePromise(1)" id="promise-1" class="flex items-center gap-4 p-4 bg-black/40 border border-neutral-800 rounded-xl cursor-pointer hover:border-brand-lime/40 transition-all duration-200">
+                        <div id="promise-check-1" class="w-6 h-6 rounded-md border-2 border-neutral-600 flex items-center justify-center text-xs text-brand-lime transition-all"></div>
+                        <div>
+                            <p class="font-bold text-lg text-slate-200">약속 1. 직접 내 손으로 타이핑한다</p>
+                            <p class="text-xs text-neutral-500">눈으로만 보는 것과 손으로 작성하는 프롬프트는 완전히 다릅니다.</p>
+                        </div>
+                    </div>
+
+                    <div onclick="togglePromise(2)" id="promise-2" class="flex items-center gap-4 p-4 bg-black/40 border border-neutral-800 rounded-xl cursor-pointer hover:border-brand-lime/40 transition-all duration-200">
+                        <div id="promise-check-2" class="w-6 h-6 rounded-md border-2 border-neutral-600 flex items-center justify-center text-xs text-brand-lime transition-all"></div>
+                        <div>
+                            <p class="font-bold text-lg text-slate-200">약속 2. 내 실제 업무/학습 사례로 실습한다</p>
+                            <p class="text-xs text-neutral-500">예시 문항이 아닌 나에게 지금 당장 필요한 주제로 실습합니다.</p>
+                        </div>
+                    </div>
+
+                    <div onclick="togglePromise(3)" id="promise-3" class="flex items-center gap-4 p-4 bg-black/40 border border-neutral-800 rounded-xl cursor-pointer hover:border-brand-lime/40 transition-all duration-200">
+                        <div id="promise-check-3" class="w-6 h-6 rounded-md border-2 border-neutral-600 flex items-center justify-center text-xs text-brand-lime transition-all"></div>
+                        <div>
+                            <p class="font-bold text-lg text-slate-200">약속 3. 결과물을 반드시 완성해 들고 간다</p>
+                            <p class="text-xs text-neutral-500">시스템 프롬프트, 상설 작업공간, 실행 계획서를 손에 쥐고 퇴근합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단 안내 -->
+            <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
+                <span>1부. 생성형 AI 이해하기</span>
+                <span>실습 위주의 구성</span>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 3: 작동 원리 (Interactive Next Word Predictor) ------------------ -->
+        <div id="slide-3" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-extrabold text-neutral-300">1-1. 생성형 AI의 단순한 핵심 작동 원리</h2>
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20 uppercase">How LLM Works</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8 my-auto items-center">
+                <!-- 좌측 개념 설명 -->
+                <div class="col-span-5 space-y-4">
+                    <p class="text-brand-lime font-mono text-sm font-bold uppercase"><i class="fa-solid fa-gears mr-2"></i>Next-Token Prediction</p>
+                    <h3 class="text-3xl font-black leading-tight text-slate-100">"지금까지의 글 <br>다음에 올 단어를 <br>예측한다"</h3>
+                    <p class="text-base text-neutral-300 leading-relaxed">
+                        LLM은 지능이 존재하여 생각하는 것이 아닙니다. 수천억 개의 문장에서 학습한 패턴을 바탕으로, 확률적으로 가장 어울리는 <strong>그다음 단어(Token)</strong>를 선택하여 완성해 나가는 확률 예측 모델입니다.
+                    </p>
+                    <div class="p-3 bg-neutral-900 border-l-4 border-amber-500/80 rounded text-xs text-neutral-300">
+                        <i class="fa-solid fa-lightbulb mr-1 text-amber-400"></i> <strong>중요:</strong> 없는 사실도 확률상 그럴듯하게 지어내는 <strong>환각(Hallucination)</strong> 현상이 발생하는 근본 이유가 바로 여기에 있습니다.
+                    </div>
+                </div>
+
+                <!-- 우측 시뮬레이터 위젯 -->
+                <div class="col-span-7 bg-brand-panelBg border border-neutral-800 rounded-2xl p-6 flex flex-col justify-between h-[380px]">
+                    <div>
+                        <span class="text-xs text-brand-lime bg-brand-lime/10 border border-brand-lime/20 px-2.5 py-1 rounded font-bold uppercase tracking-wider">실습용 확률 예측 시뮬레이터</span>
+                        <h4 class="text-neutral-400 text-xs mt-2">제시어에 이어질 단어 후보군 중 하나를 선택하세요.</h4>
+                    </div>
+
+                    <!-- 문장 조립 패널 -->
+                    <div class="my-4 p-4 bg-black/60 border border-neutral-800 rounded-xl text-center">
+                        <p class="text-xl leading-relaxed text-slate-300">
+                            "AI는 유능한 <span id="sim-text" class="text-brand-lime font-extrabold border-b-2 border-brand-lime/30 px-2 transition-all">____</span>"
+                        </p>
+                    </div>
+
+                    <!-- 확률 선택지 -->
+                    <div class="space-y-2.5">
+                        <div onclick="predictNext('인턴이다', 94.2)" class="flex justify-between items-center p-3 bg-black/30 border border-neutral-800 rounded-xl cursor-pointer hover:border-brand-lime/40 transition-all duration-150">
+                            <span class="text-sm font-bold text-slate-300">1. 인턴이다 (강의 핵심 구문)</span>
+                            <div class="flex items-center gap-4">
+                                <div class="w-24 bg-neutral-800 h-2 rounded-full overflow-hidden">
+                                    <div id="bar-intern" class="h-full bg-brand-lime w-0 transition-all duration-500"></div>
+                                </div>
+                                <span class="text-xs font-mono font-bold text-brand-lime w-12 text-right" id="pct-intern">0.0%</span>
+                            </div>
+                        </div>
+
+                        <div onclick="predictNext('천재이다', 4.3)" class="flex justify-between items-center p-3 bg-black/30 border border-neutral-800 rounded-xl cursor-pointer hover:border-brand-lime/40 transition-all duration-150">
+                            <span class="text-sm font-bold text-slate-300">2. 천재이다 (일반적 묘사)</span>
+                            <div class="flex items-center gap-4">
+                                <div class="w-24 bg-neutral-800 h-2 rounded-full overflow-hidden">
+                                    <div id="bar-genius" class="h-full bg-brand-accent w-0 transition-all duration-500"></div>
+                                </div>
+                                <span class="text-xs font-mono font-bold text-brand-accent w-12 text-right" id="pct-genius">0.0%</span>
+                            </div>
+                        </div>
+
+                        <div onclick="predictNext('장난감이다', 1.5)" class="flex justify-between items-center p-3 bg-black/30 border border-neutral-800 rounded-xl cursor-pointer hover:border-brand-lime/40 transition-all duration-150">
+                            <span class="text-sm font-bold text-slate-300">3. 장난감이다 (유희적 표현)</span>
+                            <div class="flex items-center gap-4">
+                                <div class="w-24 bg-neutral-800 h-2 rounded-full overflow-hidden">
+                                    <div id="bar-toy" class="h-full bg-cyan-400 w-0 transition-all duration-500"></div>
+                                </div>
+                                <span class="text-xs font-mono font-bold text-cyan-400 w-12 text-right" id="pct-toy">0.0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 결과 설명창 -->
+                    <div id="sim-explanation" class="text-xs text-neutral-400 mt-2 transition-all opacity-0">
+                        * 버튼을 누르면 AI 신경망 모델이 선택된 토큰의 등장 확률분포(Logits)를 계산하여 시각화합니다.
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
+                <span>"AI는 유능한 인턴이다. 결재는 내가 한다!"</span>
+                <span>확률 분포 시뮬레이션</span>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 4 (NEW): 대학 AX (인공지능 전환) Before & After ------------------ -->
+        <div id="slide-4" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-extrabold text-neutral-300">1-2. 대학에서 AI는 무엇을 바꾸나요? (대학 AX)</h2>
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20 uppercase">AI Transformation</span>
+            </div>
+
+            <div class="my-auto space-y-4">
+                <p class="text-base text-neutral-300 max-w-2xl leading-relaxed">
+                    AX(AI Transformation)는 기술 도입을 넘어 <strong>일하는 방식 자체를 재정의</strong>하는 것입니다. 행정, 연구, 강의 각 영역의 비포앤애프터를 선명하게 점검합니다.
+                </p>
+
+                <div class="overflow-hidden border border-neutral-800 rounded-2xl bg-brand-panelBg">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                          <tr class="border-b border-neutral-800 bg-neutral-900/60 text-xs font-bold tracking-wider text-brand-lime">
+                            <th class="p-4 w-1/4">대상 구성원</th>
+                            <th class="p-4 w-3/8">Before (아날로그 기존 업무 방식)</th>
+                            <th class="p-4 w-3/8">After (생성형 AI 결합 비서 가동 방식)</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-neutral-800/60 text-sm text-neutral-300">
+                          <tr class="hover:bg-neutral-900/40 transition">
+                            <td class="p-4 font-bold text-white"><i class="fa-solid fa-user-tie text-brand-lime mr-2"></i>대학 행정 직원</td>
+                            <td class="p-4 text-neutral-400 leading-relaxed">안내문 수정, 고질적 민원 메일 답변, 회의 메모 전사 등으로 하루 평균 2~3시간 반복 소모</td>
+                            <td class="p-4 text-brand-lime leading-relaxed font-semibold">초안은 가상 비서가 3초 만에 작성. 실무자는 정밀 검토 및 대외 협상, 핵심 의사결정에 집중</td>
+                          </tr>
+                          <tr class="hover:bg-neutral-900/40 transition">
+                            <td class="p-4 font-bold text-white"><i class="fa-solid fa-graduation-cap text-brand-lime mr-2"></i>교수 및 강사진</td>
+                            <td class="p-4 text-neutral-400 leading-relaxed">강의 설계안 골격 수립, 퀴즈 출제, 시험 가이드 작성 등 막대한 양의 전자기 텍스트 업무 부담</td>
+                            <td class="p-4 text-brand-lime leading-relaxed font-semibold">커리큘럼 뼈대와 기말 평가 세부 시나리오 작성을 AI가 조력. 교수진은 실제 교육 상호작용에 몰입</td>
+                          </tr>
+                          <tr class="hover:bg-neutral-900/40 transition">
+                            <td class="p-4 font-bold text-white"><i class="fa-solid fa-book-open-reader text-brand-lime mr-2"></i>대학생 및 대학원생</td>
+                            <td class="p-4 text-neutral-400 leading-relaxed">난해한 전공 원서 번역, 맥락 파악 및 리포트 개요 설계 시 조력자 없이 혼자 장시간 탐색</td>
+                            <td class="p-4 text-brand-lime leading-relaxed font-semibold">24시간 대기하는 개인 맞춤형 전공 지식 조교 확보. 정답이 아닌 '힌트 기반 튜터링' 활성화</td>
+                          </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
+                <span>0714전구성원대상AX교재.pdf p.3 내용 완벽 반영</span>
+                <span>Before & After 매트릭스</span>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 5 (NEW): 왜 Claude인가? ------------------ -->
+        <div id="slide-5" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-extrabold text-neutral-300">1-3. 왜 대학 행정·수업 교육에 Claude인가?</h2>
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20 uppercase">Why Claude?</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-6 my-auto">
+                <div class="bg-brand-panelBg border border-neutral-800 p-5 rounded-xl space-y-2">
+                    <div class="w-10 h-10 rounded-lg bg-brand-lime/10 flex items-center justify-center text-brand-lime mb-2">
+                        <i class="fa-solid fa-file-pdf text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-100">1. 장문 문서 작업 최강</h3>
+                    <p class="text-xs text-neutral-300 leading-relaxed font-light">
+                        대학 요람, 수백 페이지의 학사 행정 규정집, 학칙 문서를 단 한 번에 집어넣고 실시간 사실 대조 및 정교한 요약·질의응답이 완벽하게 가동됩니다.
+                    </p>
+                </div>
+
+                <div class="bg-brand-panelBg border border-neutral-800 p-5 rounded-xl space-y-2">
+                    <div class="w-10 h-10 rounded-lg bg-brand-lime/10 flex items-center justify-center text-brand-lime mb-2">
+                        <i class="fa-solid fa-signature text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-100">2. 사람다운 글쓰기</h3>
+                    <p class="text-xs text-neutral-300 leading-relaxed font-light">
+                        기계적인 대답 양식을 거부하고 독자 맞춤형 어조를 정확하게 수행합니다. 학생 대상의 부드러운 알림톡부터 엄격한 공문서 초안까지 즉각 도출합니다.
+                    </p>
+                </div>
+
+                <div class="bg-brand-panelBg border border-neutral-800 p-5 rounded-xl space-y-2">
+                    <div class="w-10 h-10 rounded-lg bg-brand-lime/10 flex items-center justify-center text-brand-lime mb-2">
+                        <i class="fa-solid fa-code text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-100">3. 탁월한 연산 및 코딩</h3>
+                    <p class="text-xs text-neutral-300 leading-relaxed font-light">
+                        최근의 전 세계 수많은 벤치마크 평가에서 코딩 및 알고리즘 구현력 1위를 지키고 있으며 복잡한 데이터 정렬 분석에 독보적 통제력을 지닙니다.
+                    </p>
+                </div>
+
+                <div class="bg-brand-panelBg border border-neutral-800 p-5 rounded-xl space-y-2">
+                    <div class="w-10 h-10 rounded-lg bg-brand-lime/10 flex items-center justify-center text-brand-lime mb-2">
+                        <i class="fa-solid fa-network-wired text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-100">4. 상설 작업공간 Project</h3>
+                    <p class="text-xs text-neutral-300 leading-relaxed font-light">
+                        매번 똑같은 프롬프트 지침이나 파일 자료를 반복 업로드할 필요 없이, 지식과 가이드를 한 번에 가두는 '상설 프로젝트 비서실'을 무료 개설합니다.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
+                <span>0714전구성원대상AX교재.pdf p.3-4 내용 완벽 반영</span>
+                <span>Claude 고유 강점 4가지</span>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 6 (Original 4): 도구 비교 (Interactive Tool Comparative Dashboard) ------------------ -->
+        <div id="slide-6" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-extrabold text-neutral-300">1-3. 주요 AI 도구 비교 (ChatGPT vs Gemini vs Claude)</h2>
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20 uppercase">Tool Comparison</span>
+            </div>
+
+            <!-- 인터랙티브 탭 컨텐츠 영역 -->
+            <div class="grid grid-cols-12 gap-6 my-auto items-stretch h-[400px]">
+                <!-- 좌측 탭 컨트롤러 -->
+                <div class="col-span-4 flex flex-col gap-3 justify-center">
+                    <button onclick="switchToolTab('claude')" id="btn-tab-claude" class="flex items-center gap-4 p-4 rounded-xl text-left border-2 border-brand-lime bg-brand-lime/5 transition-all">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400">
+                            <i class="fa-solid fa-pen-nib text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-100">Anthropic Claude</p>
+                            <span class="text-xs text-brand-lime font-medium">글쓰기, 장문 요약, 코딩 최강</span>
+                        </div>
+                    </button>
+
+                    <button onclick="switchToolTab('chatgpt')" id="btn-tab-chatgpt" class="flex items-center gap-4 p-4 rounded-xl text-left border-2 border-neutral-800 bg-black/40 hover:border-neutral-700 transition-all">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                            <i class="fa-solid fa-bolt text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-neutral-300">OpenAI ChatGPT</p>
+                            <span class="text-xs text-neutral-500 font-medium">올라운더 만능형, 생태계 1위</span>
+                        </div>
+                    </button>
+
+                    <button onclick="switchToolTab('gemini')" id="btn-tab-gemini" class="flex items-center gap-4 p-4 rounded-xl text-left border-2 border-neutral-800 bg-black/40 hover:border-neutral-700 transition-all">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                            <i class="fa-brands fa-google text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-neutral-300">Google Gemini</p>
+                            <span class="text-xs text-neutral-500 font-medium">검색 결합, 멀티모달, 완전 연동</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- 우측 설명 카드 상세 정보 -->
+                <div class="col-span-8 bg-brand-panelBg border border-neutral-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div id="tool-detail-content" class="space-y-4">
+                        <!-- 기본값: Claude 정보 -->
+                        <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+                            <h3 class="text-2xl font-black text-brand-lime">Claude 3.5 Sonnet / Project</h3>
+                            <span class="text-xs text-neutral-400 bg-neutral-800 px-2 py-1 rounded font-mono">Anthropic</span>
+                        </div>
+                        <p class="text-sm text-neutral-300 leading-relaxed">
+                            매우 자연스러운 인간 친화적 문체를 구사하며, 공문체 작성, 안내문 생성, 민원 대답 작성 등에 최상의 성능을 냅니다. 특히 수백 페이지의 대학 학사 규정이나 분석 문서를 단숨에 넣어 해석하는 장문 요약 분야에서 타 도구를 압도합니다.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 text-xs mt-2">
+                            <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
+                                <p class="text-brand-lime font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 대표적 장점</p>
+                                <p class="text-neutral-400">구조적 보고서 기획, 매끄러운 국문 작성, 상설 업무용 Project 작업공간 제공</p>
+                            </div>
+                            <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
+                                <p class="text-amber-500 font-bold mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i> 약점 / 제약</p>
+                                <p class="text-neutral-400">자체 이미지 및 영상 생성 엔진 부재, 무료 계정 사용량 한도가 타사 대비 빡빡함</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tool-summary-footer" class="p-3 bg-brand-lime/10 border-l-4 border-brand-lime rounded text-xs text-brand-lime font-bold">
+                        💡 요약: 한국어 보고서 문체 다듬기, 회의록 정리, 기획안 뼈대 작성을 위한 최고의 사무 비서
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
+                <span>* 2026년 상반기 최신 모델 기준의 특성 정보 비교입니다.</span>
+                <span>Claude Sonnet 우선 적용</span>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 7 (NEW): 지시 전 vs 지시 후 비교 & 5원칙 ------------------ -->
+        <div id="slide-7" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-extrabold text-neutral-300">2-1. 왜 내가 시키면 결과가 별로일까?</h2>
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20 uppercase">Interactive Contrast</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8 my-auto items-stretch h-[390px]">
+                <!-- 좌측 5원칙 요약 -->
+                <div class="col-span-5 flex flex-col justify-between pr-4 border-r border-neutral-800">
+                    <h3 class="text-lg font-bold text-slate-100"><i class="fa-solid fa-star text-brand-lime mr-2"></i>프롬프트 작성 5원칙</h3>
+                    <div class="space-y-3 my-auto">
+                        <div class="flex gap-3 text-xs leading-relaxed">
+                            <span class="text-brand-lime font-bold">1.</span>
+                            <p><strong class="text-slate-200">구체적으로 요청:</strong> 분량, 대상 독자 타겟 명시</p>
+                        </div>
+                        <div class="flex gap-3 text-xs leading-relaxed">
+                            <span class="text-brand-lime font-bold">2.</span>
+                            <p><strong class="text-slate-200">맥락 제공:</strong> 배경 상황, 발생 예외 사항 전달</p>
+                        </div>
+                        <div class="flex gap-3 text-xs leading-relaxed">
+                            <span class="text-brand-lime font-bold">3.</span>
+                            <p><strong class="text-slate-200">역할 부여:</strong> "너는 교무처 10년차 담당자야" 세팅</p>
+                        </div>
+                        <div class="flex gap-3 text-xs leading-relaxed">
+                            <span class="text-brand-lime font-bold">4.</span>
+                            <p><strong class="text-slate-200">출력 형식 지정:</strong> "표로", "3단계 요약본으로" 지정</p>
+                        </div>
+                        <div class="flex gap-3 text-xs leading-relaxed">
+                            <span class="text-brand-lime font-bold">5.</span>
+                            <p><strong class="text-slate-200">후속 요청:</strong> 대화 나누며 점진적 다듬기 반복</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] text-neutral-500">* 0714전구성원대상AX교재.pdf p.4-5 기반 요약</span>
+                </div>
+
+                <!-- 우측 실제 출력 대조 인터랙티브 뷰어 -->
+                <div class="col-span-7 flex flex-col justify-between">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs text-neutral-400 font-bold">실제 학생 안내장 작성 지시의 격차 체감</span>
+                        <div class="flex gap-1.5">
+                            <button onclick="togglePromptContrast('vague')" id="btn-contrast-vague" class="px-2.5 py-1 bg-brand-lime text-black text-[10px] font-bold rounded">초보자 지시</button>
+                            <button onclick="togglePromptContrast('expert')" id="btn-contrast-expert" class="px-2.5 py-1 bg-neutral-800 text-neutral-400 text-[10px] font-bold rounded">전문가 지시</button>
+                        </div>
+                    </div>
+
+                    <!-- 터미널형 대화 출력창 -->
+                    <div class="flex-grow bg-black/60 border border-neutral-800 rounded-xl p-4 font-mono text-xs overflow-y-auto space-y-3">
+                        <div id="contrast-prompt-box" class="p-2.5 bg-neutral-900 border-l-4 border-red-500 text-neutral-300">
+                            <strong>[입력 지시]</strong> "수강신청 안내문 써줘."
+                        </div>
+                        <div id="contrast-output-box" class="text-slate-400 leading-relaxed whitespace-pre-line">
+                            [AI 답변]<br>
+                            수강신청 절차를 다음과 같이 공지합니다.<br>
+                            1. 수강신청 사이트에 로그인합니다.<br>
+                            2. 수강하고자 하는 과목의 학수번호를 입력하고 수강 신청을 클릭합니다.<br>
+                            3. 정해진 기간 내에 정상 수강신청 완료 여부를 학사행정에서 다시 조회하십시오.
+                        </div>
+                    </div>
+
+                    <p class="text-[10px] text-neutral-500 mt-2">
+                        * 전문가 모드를 클릭하여 RCTF가 적용된 고농도 답변을 직접 확인해보세요.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
+                <span>지시문 양식 하나의 극적인 질적 변화</span>
+                <span>실습 ① 준비 단계</span>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 8 (Original 5): RCTF 구조화 이론 ------------------ -->
+        <div id="slide-8" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-extrabold text-neutral-300">2-3. 프롬프트의 4가지 완벽한 핵심 재료 (RCTF)</h2>
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20 uppercase">RCTF Framework</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-4 my-auto">
+                <div class="bg-brand-panelBg border-t-4 border-brand-lime p-5 rounded-xl space-y-3">
+                    <div class="text-4xl font-extrabold text-brand-lime urbanist">R</div>
+                    <h3 class="text-lg font-bold">Role (역할)</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        AI에게 페르소나와 전문적인 배경 지식을 주입하여 답변의 심도를 조율합니다.
+                    </p>
+                    <div class="bg-black/40 p-2 rounded text-[11px] text-neutral-300 font-mono">
+                        "대학 교무처 학사관리 10년차 담당자야"
+                    </div>
+                </div>
+
+                <div class="bg-brand-panelBg border-t-4 border-brand-lime p-5 rounded-xl space-y-3">
+                    <div class="text-4xl font-extrabold text-brand-lime urbanist">C</div>
+                    <h3 class="text-lg font-bold">Context (맥락)</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        현재 직면한 비즈니스적 상황이나 대상 독자, 예외 정보 등의 배경을 알려줍니다.
+                    </p>
+                    <div class="bg-black/40 p-2 rounded text-[11px] text-neutral-300 font-mono">
+                        "작년에 절차를 몰라 놓친 신입생들이 많았어"
+                    </div>
+                </div>
+
+                <div class="bg-brand-panelBg border-t-4 border-brand-lime p-5 rounded-xl space-y-3">
+                    <div class="text-4xl font-extrabold text-brand-lime urbanist">T</div>
+                    <h3 class="text-lg font-bold">Task (업무)</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        AI가 해결해야 할 직관적이고 정확한 핵심 과제를 뚜렷하게 명시합니다.
+                    </p>
+                    <div class="bg-black/40 p-2 rounded text-[11px] text-neutral-300 font-mono">
+                        "수강신청 절차를 설명해주는 안내문 작성해줘"
+                    </div>
+                </div>
+
+                <div class="bg-brand-panelBg border-t-4 border-brand-lime p-5 rounded-xl space-y-3">
+                    <div class="text-4xl font-extrabold text-brand-lime urbanist">F</div>
+                    <h3 class="text-lg font-bold">Format (형식)</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        글자 수 한도, 톤앤매너, 레이아웃 규격, 표 형태 여부 등을 구체화합니다.
+                    </p>
+                    <div class="bg-black/40 p-2 rounded text-[11px] text-neutral-300 font-mono">
+                        "부드러운 존댓말, 개조식, 3단계 절차로 표현"
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
+                <span>프롬프트 설계 5대 원칙의 집약체</span>
+                <span>RCTF Framework</span>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 9 (Original 6): RCTF 프롬프트 빌더 (Highly Interactive Tool) ------------------ -->
+        <div id="slide-9" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-extrabold text-neutral-300">2-3. 즉시 복사해 쓸 수 있는 RCTF 만능 생성기</h2>
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20 uppercase">Interactive Builder</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6 my-auto items-stretch h-[400px]">
+                <!-- 좌측 입력 폼 -->
+                <div class="col-span-5 flex flex-col gap-3 justify-between text-xs">
+                    <div>
+                        <label class="block text-[11px] text-brand-lime font-bold uppercase mb-1">Role (역할)</label>
+                        <input type="text" id="rctf-role" oninput="updateRctfOutput()" value="대학 교무처 학사지원팀 10년차 베테랑 직원" class="w-full bg-black/60 border border-neutral-800 rounded-lg p-2 text-slate-200 focus:outline-none focus:border-brand-lime">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-brand-lime font-bold uppercase mb-1">Context (맥락)</label>
+                        <input type="text" id="rctf-context" oninput="updateRctfOutput()" value="성적 공시 후 이의신청 건수가 매년 급증하여 행정 마비가 오는 상황" class="w-full bg-black/60 border border-neutral-800 rounded-lg p-2 text-slate-200 focus:outline-none focus:border-brand-lime">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-brand-lime font-bold uppercase mb-1">Task (임무)</label>
+                        <input type="text" id="rctf-task" oninput="updateRctfOutput()" value="학사 규정에 맞는 올바른 성적 이의 신청 절차 안내 공지문 작성" class="w-full bg-black/60 border border-neutral-800 rounded-lg p-2 text-slate-200 focus:outline-none focus:border-brand-lime">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-brand-lime font-bold uppercase mb-1">Format (형식)</label>
+                        <input type="text" id="rctf-format" oninput="updateRctfOutput()" value="신입생 타겟, 부드러운 존댓말, [기간/방법/주의사항] 3단계 요약" class="w-full bg-black/60 border border-neutral-800 rounded-lg p-2 text-slate-200 focus:outline-none focus:border-brand-lime">
+                    </div>
+                </div>
+
+                <!-- 우측 결과 조합창 및 복사 버튼 -->
+                <div class="col-span-7 bg-brand-panelBg border border-neutral-800 rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex justify-between items-center border-b border-neutral-800 pb-2 mb-2">
+                        <span class="text-xs text-neutral-400 font-bold"><i class="fa-solid fa-wand-magic-sparkles text-brand-lime mr-1"></i>실시간 완성형 프롬프트 조합 결과</span>
+                        <button onclick="copyRctfPrompt()" class="bg-brand-lime text-black hover:bg-brand-accent px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-copy"></i> <span id="copy-btn-text">복사하기</span>
+                        </button>
+                    </div>
+                    
+                    <div class="flex-grow bg-black/40 rounded-xl p-4 border border-neutral-900 overflow-y-auto font-mono text-xs text-neutral-300 leading-relaxed">
+                        <p id="rctf-output" class="whitespace-pre-line"></p>
+                    </div>
+                    
+                    <p class="text-[11px] text-neutral-500 mt-2">
+                        * 빌더에 텍스트를 입력하면 구조화된 템플릿 형태로 즉시 변경됩니다. 그대로 복사하여 Claude에 붙여 넣으세요.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
+                <span>프롬프트 전/후 획기적 비교</span>
+                <span>실습 ① 준비 단계</span>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 10 (Original 7): 시스템 프롬프트 6대 설계 요소 ------------------ -->
+        <div id="slide-10" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-extrabold text-neutral-300">3-2. 시스템 프롬프트 구성 6대 필수 요소</h2>
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20 uppercase">System Prompt</span>
+            </div>
+
+            <!-- 대화형 요소 및 예시 -->
+            <div class="grid grid-cols-12 gap-8 my-auto items-stretch h-[380px]">
+                <!-- 좌측 6개 리스트 버튼 -->
+                <div class="col-span-5 grid grid-cols-2 gap-2 text-xs">
+                    <button onclick="showSystemElement(1)" id="sys-btn-1" class="p-3 bg-brand-lime/5 border-2 border-brand-lime text-slate-100 rounded-xl text-left hover:bg-brand-lime/10 transition-all">
+                        <p class="font-extrabold text-brand-lime">1. 정체성 (Identity)</p>
+                        <span class="text-[10px] text-neutral-400">누구인가? 소속/경력 설정</span>
+                    </button>
+                    <button onclick="showSystemElement(2)" id="sys-btn-2" class="p-3 bg-neutral-900/60 border border-neutral-800 text-slate-100 rounded-xl text-left hover:border-neutral-700 transition-all">
+                        <p class="font-bold text-neutral-300">2. 주 업무 (Tasks)</p>
+                        <span class="text-[10px] text-neutral-500">무엇을 우선 수행하는가</span>
+                    </button>
+                    <button onclick="showSystemElement(3)" id="sys-btn-3" class="p-3 bg-neutral-900/60 border border-neutral-800 text-slate-100 rounded-xl text-left hover:border-neutral-700 transition-all">
+                        <p class="font-bold text-neutral-300">3. 작동 규칙 (Rules)</p>
+                        <span class="text-[10px] text-neutral-500">지킬 것과 피할 것 규격</span>
+                    </button>
+                    <button onclick="showSystemElement(4)" id="sys-btn-4" class="p-3 bg-neutral-900/60 border border-neutral-800 text-slate-100 rounded-xl text-left hover:border-neutral-700 transition-all">
+                        <p class="font-bold text-neutral-300">4. 어조/문체 (Tone)</p>
+                        <span class="text-[10px] text-neutral-500">공적 텍스트? 부드러운체?</span>
+                    </button>
+                    <button onclick="showSystemElement(5)" id="sys-btn-5" class="p-3 bg-neutral-900/60 border border-neutral-800 text-slate-100 rounded-xl text-left hover:border-neutral-700 transition-all">
+                        <p class="font-bold text-neutral-300">5. 출력 형식 (Format)</p>
+                        <span class="text-[10px] text-neutral-500">기본적인 문단 형태 정의</span>
+                    </button>
+                    <button onclick="showSystemElement(6)" id="sys-btn-6" class="p-3 bg-neutral-900/60 border border-neutral-800 text-slate-100 rounded-xl text-left hover:border-neutral-700 transition-all">
+                        <p class="font-bold text-neutral-300">6. 안전장치 (Safety)</p>
+                        <span class="text-[10px] text-neutral-500">환각 방지, 미모름 명시</span>
+                    </button>
+                </div>
+
+                <!-- 우측 설명 카드 -->
+                <div class="col-span-7 bg-brand-panelBg border border-neutral-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span id="sys-title-tag" class="text-xs text-brand-lime font-mono font-bold bg-brand-lime/10 border border-brand-lime/20 px-2.5 py-1 rounded">Identity (정체성)</span>
+                        <h3 id="sys-title" class="text-xl font-bold mt-3 text-slate-200">페르소나와 직급을 뚜렷이 세팅</h3>
+                        <p id="sys-desc" class="text-sm text-neutral-400 mt-2 leading-relaxed">
+                            AI에게 특정 조직 내 역할과 연차, 전문 도메인을 부여하는 단계입니다. "너는 대학 교무처 학사지원팀 10년차 베테랑 직원이다"와 같은 명확한 전제 조건이 주어지면, 전반적인 단어 선택과 상황 판단의 문맥 수준이 완전히 업그레이드됩니다.
+                        </p>
+                    </div>
+
+                    <div id="sys-example-card" class="bg-black/50 border border-neutral-800 p-4 rounded-xl">
+                        <p class="text-[11px] text-brand-lime font-bold uppercase"><i class="fa-solid fa-code mr-1"></i> 시스템 프롬프트 반영 실무 템플릿 예제</p>
+                        <p id="sys-example" class="text-xs text-neutral-300 font-mono mt-1">
+                            "너는 OOO 대학교 학사지원팀의 10년 차 베테랑 직원인 '학사 지원 비서'이다."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
+                <span>시스템 프롬프트는 비서의 채용 상시 근로조건서와 같습니다.</span>
+                <span>정체성(Identity) 설정 영역</span>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 11 (NEW): Claude Project란 무엇인가? ------------------ -->
+        <div id="slide-11" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-extrabold text-neutral-300">4-1. Claude Project - 내 비서에게 가상 사무실 차려주기</h2>
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20 uppercase">Claude Project</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-8 my-auto items-center h-[390px]">
+                <!-- 좌측 아키텍처 설명 -->
+                <div class="col-span-5 space-y-4">
+                    <p class="text-brand-lime font-mono text-sm font-bold uppercase"><i class="fa-solid fa-hotel mr-2"></i>Workspace 상설화</p>
+                    <h3 class="text-3xl font-black text-slate-100">"지침 + 자료 + 기록 <br>하나로 묶다"</h3>
+                    <p class="text-xs text-neutral-400 leading-relaxed">
+                        일반 Claude 대화방은 창을 닫으면 지침이 리셋되지만, <strong>Project</strong>를 개설하면 상설 가상 비서실이 가동됩니다. 교내 학사 일정, 수강 안내 규정집 등의 PDF 문서를 미리 'Knowledge'에 보관하여 반복 설명을 생략합니다.
+                    </p>
+                    <div class="p-3 bg-neutral-900 rounded-xl text-xs text-brand-lime flex items-center gap-2">
+                        <i class="fa-solid fa-circle-exclamation text-brand-lime"></i>
+                        <span><strong>주의:</strong> 규정집 파일 업로드 시 개인정보는 필히 정제 후 넣기!</span>
+                    </div>
+                </div>
+
+                <!-- 우측 가상 Workspace 시각적 오거나이저 -->
+                <div class="col-span-7 bg-brand-panelBg border border-neutral-800 rounded-2xl p-6 flex flex-col justify-between h-[360px]">
+                    <div class="flex justify-between items-center border-b border-neutral-800 pb-3">
+                        <span class="text-xs text-brand-lime font-bold"><i class="fa-solid fa-window-restore mr-1"></i> Claude Projects 가상 레이아웃 예시</span>
+                        <span class="text-[10px] text-neutral-500 font-mono">WORKSPACE_PREVIEW</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 my-auto">
+                        <!-- 지침 설정부 -->
+                        <div class="bg-black/50 p-4 border border-neutral-800 rounded-xl space-y-2">
+                            <h4 class="text-xs font-bold text-slate-200"><i class="fa-solid fa-scroll mr-1.5 text-brand-lime"></i>Instructions (지침)</h4>
+                            <p class="text-[10px] text-neutral-400 leading-normal">
+                                3부에서 정의해둔 정체성, 주 업무, 안전 규칙, 디폴트 답변 규격 등의 시스템 프롬프트를 입력하여 상시 기억하게 만듭니다.
+                            </p>
+                        </div>
+
+                        <!-- 참고 문서 수집부 -->
+                        <div class="bg-black/50 p-4 border border-neutral-800 rounded-xl space-y-2">
+                            <h4 class="text-xs font-bold text-slate-200"><i class="fa-solid fa-file-arrow-up mr-1.5 text-brand-lime"></i>Knowledge (지식/자료)</h4>
+                            <p class="text-[10px] text-neutral-400 leading-normal">
+                                학칙 규정집, 학사 가이드라인 PDF, 지출 양식 DOCX 등을 업로드하면 AI가 이 파일만을 진실의 근거로 대조 답변합니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-neutral-900 rounded-xl border border-neutral-800 flex items-center justify-between text-xs">
+                        <span class="text-neutral-400">교직원, 교수, 학생별 독립 가상 사무실 개설 가능</span>
+                        <span class="text-brand-lime font-bold"><i class="fa-solid fa-circle-chevron-right"></i> 실습 ③ 핵심</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
+                <span>0714전구성원대상AX교재.pdf p.9-10 기반 아키텍처 가이딩</span>
+                <span>Claude Projects 상설화</span>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 12 (Original 8): 개인정보 가명화 워크플로우 실습 (Highly Interactive Tool) ------------------ -->
+        <div id="slide-12" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-extrabold text-neutral-300">4-2. 실습전용: 안전한 가명화(De-identification) 자동화 워크플로우</h2>
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20 uppercase">Security Tool</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6 my-auto items-stretch h-[400px]">
+                <!-- 좌측 원본 민원 (보안 위배 데이터 탑재) -->
+                <div class="col-span-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-red-400 font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>보안 위반 우려 원본 메일</span>
+                            <span class="text-[10px] text-neutral-500 font-mono">가명 처리 대상</span>
+                        </div>
+                        <p class="text-xs text-neutral-400 leading-normal mb-2">
+                            학번, 이름, 휴대폰 번호와 같은 고유 개인정보를 직접 Claude 등 해외 AI 서버에 복사해 입력하면 개인정보보호 규정 위반이 됩니다.
+                        </p>
+                    </div>
+                    <textarea id="anonymize-input" class="w-full flex-grow bg-black/60 border border-neutral-800 rounded-xl p-3 text-sm text-slate-300 font-mono leading-relaxed focus:outline-none focus:border-red-400" resize="none">학사지원팀 담당자님 안녕하십니까?
+컴퓨터공학과 2학년 홍길동(학번: 20261234) 학생입니다.
+이번 전공 필수 시험 성적이 납득되지 않아 이의 신청하려 합니다.
+제 회신 번호는 010-1234-5678 이오니 빠른 답변 부탁드립니다.</textarea>
+                </div>
+
+                <!-- 중앙 변환 버튼 영역 -->
+                <div class="col-span-2 flex flex-col justify-center items-center gap-4">
+                    <button onclick="runAnonymization()" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-2 rounded-xl text-xs transition-all flex flex-col items-center gap-1">
+                        <i class="fa-solid fa-user-shield text-lg"></i>
+                        <span>개인정보 가명화</span>
+                    </button>
+                    <button onclick="restoreAnonymization()" class="w-full bg-neutral-800 hover:bg-neutral-700 text-slate-300 font-bold py-3 px-2 rounded-xl text-xs transition-all flex flex-col items-center gap-1 border border-neutral-700">
+                        <i class="fa-solid fa-user-check text-lg"></i>
+                        <span>실명 정보 복원</span>
+                    </button>
+                </div>
+
+                <!-- 우측 가명화 완료 & Claude 투입 버전 -->
+                <div class="col-span-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-brand-lime font-bold"><i class="fa-solid fa-circle-check mr-1"></i>가명화 완료 안전 텍스트</span>
+                            <span class="text-[10px] text-neutral-500 font-mono">Claude 전송 가능</span>
+                        </div>
+                        <p class="text-xs text-neutral-400 leading-normal mb-2">
+                            개인정보 유출 위험을 안전하게 사전 차단한 상태입니다. 이 버전을 입력하여 최선의 가답안 메일을 Claude로부터 제공받으세요.
+                        </p>
+                    </div>
+                    <div class="w-full flex-grow bg-black/60 border border-neutral-800 rounded-xl p-3 text-sm font-mono leading-relaxed overflow-y-auto relative">
+                        <p id="anonymize-output" class="text-slate-400 whitespace-pre-line">개인정보 가명화 버튼을 누르면 이 영역에 안전한 마스킹 텍스트가 표시됩니다.</p>
+                        <button onclick="copyAnonymized()" id="btn-copy-anonymized" class="absolute bottom-2 right-2 bg-neutral-800 text-slate-300 hover:text-white px-2.5 py-1.5 rounded-lg text-xs border border-neutral-700 hidden">
+                            <i class="fa-solid fa-copy mr-1"></i> 복사
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
+                <span>안전 4대 수칙: 1. 개인정보는 입력하지 않는다</span>
+                <span>가명화 워크플로우 1회전 실습</span>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 13 (Original 9): 나의 AI 활용 시나리오 (Interactive Planner) ------------------ -->
+        <div id="slide-13" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-extrabold text-neutral-300">4-3. 나만의 생성형 AI 내일부터 쓸 실행 계획 수립</h2>
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20 uppercase">My AI Scenario</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6 my-auto items-stretch h-[400px]">
+                <!-- 좌측 수립 양식 -->
+                <div class="col-span-6 flex flex-col justify-between text-xs space-y-3">
+                    <div>
+                        <label class="block text-[11px] text-brand-lime font-bold uppercase mb-1">나의 반복 업무 TOP 3</label>
+                        <input type="text" id="scenario-tasks" value="학사 안내 공지 작성, 이의신청 민원 메일 답변, 주간 회의록 정리" class="w-full bg-black/60 border border-neutral-800 rounded-lg p-2.5 text-slate-200 focus:outline-none focus:border-brand-lime">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-brand-lime font-bold uppercase mb-1">매칭할 맞춤형 비서 & 프롬프트 계획</label>
+                        <input type="text" id="scenario-matching" value="학사 전담 비서(Claude Project) / RCTF 만능 템플릿 사용" class="w-full bg-black/60 border border-neutral-800 rounded-lg p-2.5 text-slate-200 focus:outline-none focus:border-brand-lime">
+                    </div>
+                    <div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[11px] text-brand-lime font-bold uppercase mb-1">예상 절감 시간 (주당)</label>
+                                <input type="text" id="scenario-time" value="주당 약 4시간 절약 가능" class="w-full bg-black/60 border border-neutral-800 rounded-lg p-2.5 text-slate-200 focus:outline-none focus:border-brand-lime">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-brand-lime font-bold uppercase mb-1">이번 주에 바로 적용해 볼 1순위 업무</label>
+                                <input type="text" id="scenario-first" value="학기말 수강신청 관련 신입생 공지문 초안 작성" class="w-full bg-black/60 border border-neutral-800 rounded-lg p-2.5 text-slate-200 focus:outline-none focus:border-brand-lime">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="generateScenario()" class="w-full bg-brand-lime hover:bg-brand-accent text-black font-extrabold py-3 rounded-xl transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>나의 AI 활용 실행 계획서 출력</span>
+                    </button>
+                </div>
+
+                <!-- 우측 출력 요약본 -->
+                <div class="col-span-6 bg-brand-panelBg border border-neutral-800 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs text-brand-lime font-bold bg-brand-lime/10 border border-brand-lime/20 px-2.5 py-1 rounded"><i class="fa-solid fa-file-contract mr-1"></i>실행 계획 최종 확인</span>
+                        <h3 class="text-base font-extrabold mt-3 text-slate-100">동서대학교 정문주 교수 특별 과정</h3>
+                    </div>
+
+                    <div id="scenario-box-output" class="flex-grow bg-black/40 rounded-xl p-4 border border-neutral-900 mt-3 text-xs space-y-2 text-slate-300 font-mono leading-relaxed overflow-y-auto">
+                        <p><strong>[목표 반복 업무]</strong> 학사 안내 공지 작성, 이의신청 민원 메일 답변, 주간 회의록 정리</p>
+                        <p><strong>[배정할 AI 비서]</strong> 학사 전담 비서(Claude Project) / RCTF 만능 템플릿 사용</p>
+                        <p><strong>[예상 업무 단축 효과]</strong> 주당 약 4시간 절약 가능</p>
+                        <p><strong>[이번주 최우선 실천 사항]</strong> 학기말 수강신청 관련 신입생 공지문 초안 작성</p>
+                    </div>
+
+                    <div class="text-[10px] text-neutral-500 mt-2">
+                        * 목표 절감 수치와 계획을 채워 수립한 계획서 내용을 가지고 현업에 적용하세요.
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs text-neutral-500 border-t border-neutral-900 pt-4">
+                <span>실습 ④ 나의 AI 활용 시나리오 수립 단계</span>
+                <span>업무 생산성 극대화 계획</span>
+            </div>
+        </div>
+
+        <!-- ------------------ SLIDE 14 (Original 10): Q&A 및 안전수칙 서약 (Conclusion) ------------------ -->
+        <div id="slide-14" class="slide flex-col justify-between h-full w-full">
+            <div class="flex justify-between items-center">
+                <span class="text-xs tracking-widest text-brand-lime font-mono font-bold uppercase bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20">Final Session</span>
+                <span class="text-sm text-neutral-500 font-medium">Q & A 및 보안 수칙</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8 my-auto items-center">
+                <div class="space-y-4">
+                    <h1 class="text-7xl font-black text-brand-lime urbanist">Q & A</h1>
+                    <h3 class="text-2xl font-bold text-slate-200">생성형 AI와 함께하는 업무 혁신</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed">
+                        실습 및 Claude 활용 관련 궁금한 부분을 자유롭게 질문해 주십시오. 1:1 맞춤형 컨설팅 피드백으로 궁금증을 완벽히 해결해 드립니다.
+                    </p>
+                    <div class="flex items-center gap-3 text-xs text-neutral-400">
+                        <span class="bg-neutral-800 px-3 py-1.5 rounded-md"><i class="fa-solid fa-envelope mr-1 text-brand-lime"></i> mj.jeong@dongseo.ac.kr</span>
+                    </div>
+                </div>
+
+                <!-- 보안 준수 약정서 대화식 가이드 -->
+                <div class="bg-brand-panelBg border border-neutral-800 rounded-2xl p-6 space-y-4">
+                    <h4 class="text-xs font-bold text-brand-lime uppercase tracking-wider"><i class="fa-solid fa-shield-halved mr-1"></i>내가 반드시 지켜낼 인공지능 보안 4대 약속</h4>
+                    
+                    <div class="space-y-2 text-xs">
+                        <label class="flex items-center gap-3 p-2 bg-black/30 border border-neutral-800 rounded-lg hover:border-brand-lime/30 cursor-pointer">
+                            <input type="checkbox" checked class="accent-brand-lime rounded h-4 w-4">
+                            <span>1. 개인 고유 식별 정보는 절대로 업로드하지 않는다.</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-2 bg-black/30 border border-neutral-800 rounded-lg hover:border-brand-lime/30 cursor-pointer">
+                            <input type="checkbox" checked class="accent-brand-lime rounded h-4 w-4">
+                            <span>2. 학내 미공개 민감자료, 인사, 재정 정보는 투입 금지한다.</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-2 bg-black/30 border border-neutral-800 rounded-lg hover:border-brand-lime/30 cursor-pointer">
+                            <input type="checkbox" checked class="accent-brand-lime rounded h-4 w-4">
+                            <span>3. 타인의 지적 저작물은 통째로 전송하거나 재유포하지 않는다.</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-2 bg-black/30 border border-neutral-800 rounded-lg hover:border-brand-lime/30 cursor-pointer">
+                            <input type="checkbox" checked class="accent-brand-lime rounded h-4 w-4">
+                            <span>4. AI가 도출한 사실(출처/규정 등)은 반드시 원문과 대조한다.</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단 푸터 (영문명 일관 적용) -->
+            <div class="flex justify-between items-end border-t border-neutral-800 pt-4">
+                <span class="text-xs text-neutral-500">© 2026 Jeong Mun-ju. All rights reserved.</span>
+                <span class="text-xs text-neutral-400 font-bold">동서대학교 소프트웨어융합대학 초빙교수 정문주</span>
+            </div>
+        </div>
+
+        <!-- ------------------ GLOBAL PRESENTATION CONTROLLERS ------------------ -->
+        <div class="flex justify-between items-center border-t border-neutral-800/80 pt-4 mt-4 z-20">
+            <!-- 좌측: 현재 강사/소속 정보 표시 -->
+            <div class="text-xs text-neutral-500 flex items-center gap-2">
+                <span class="font-extrabold text-brand-lime">Presenter</span>
+                <span class="text-neutral-400">Jeong Mun-ju (Dongseo Univ.)</span>
+            </div>
+
+            <!-- 중앙: 내비게이션 컨트롤러 및 프로그레스 닷 -->
+            <div class="flex items-center gap-6">
+                <button onclick="prevSlide()" class="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 text-slate-400 hover:text-white hover:border-brand-lime flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                
+                <span class="text-xs text-slate-300 font-mono font-bold" id="slide-num-indicator">1 / 14</span>
+                
+                <button onclick="nextSlide()" class="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 text-slate-400 hover:text-white hover:border-brand-lime flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </div>
+
+            <!-- 우측: 단축키 안내 및 프로그레스 바 -->
+            <div class="text-right text-[10px] text-neutral-600 font-mono flex items-center gap-3">
+                <span>Navigate with <kbd class="bg-neutral-900 px-1 py-0.5 rounded text-neutral-400 border border-neutral-800 font-sans">←</kbd> / <kbd class="bg-neutral-900 px-1 py-0.5 rounded text-neutral-400 border border-neutral-800 font-sans">→</kbd></span>
+                <div class="w-20 bg-neutral-900 h-1.5 rounded-full overflow-hidden">
+                    <div id="presentation-progress-bar" class="bg-brand-lime h-full w-[7.14%] transition-all duration-300"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ------------------ JAVASCRIPT LOGIC ------------------ -->
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 14;
+
+        // 화면 테마 전환 및 사용자 선택 저장
+        function syncThemeToggle() {
+            const isLight = document.documentElement.dataset.theme === 'light';
+            const button = document.getElementById('theme-toggle');
+            const icon = document.getElementById('theme-toggle-icon');
+            const label = document.getElementById('theme-toggle-label');
+
+            if (!button || !icon || !label) return;
+
+            icon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+            label.innerText = isLight ? '다크 모드' : '라이트 모드';
+            button.setAttribute('aria-label', isLight ? '다크 모드로 전환' : '라이트 모드로 전환');
+            button.setAttribute('aria-pressed', String(isLight));
+        }
+
+        function toggleTheme() {
+            const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = nextTheme;
+
+            try {
+                localStorage.setItem('ai1-theme', nextTheme);
+            } catch (error) {
+                // 저장이 제한된 환경에서도 현재 페이지의 테마 전환은 유지합니다.
+            }
+
+            syncThemeToggle();
+        }
+
+        // 1. 슬라이드 내비게이션 메커니즘
+        function showSlide(index) {
+            if (index < 1 || index > totalSlides) return;
+            
+            // 기존 슬라이드 숨김 처리 및 활성화 클래스 조율
+            document.querySelectorAll('.slide').forEach(s => {
+                s.classList.remove('active');
+            });
+            
+            const targetSlide = document.getElementById(`slide-${index}`);
+            if (targetSlide) {
+                targetSlide.classList.add('active');
+            }
+            
+            currentSlide = index;
+            
+            // 하단 인디케이터 업데이트
+            document.getElementById('slide-num-indicator').innerText = `${currentSlide} / ${totalSlides}`;
+            
+            // 프리젠테이션 진행 프로그레스 바 갱신 (14장 기준 퍼센트 계산)
+            const progressPct = (currentSlide / totalSlides) * 100;
+            document.getElementById('presentation-progress-bar').style.width = `${progressPct}%`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        // 키보드 방향키 조작 이벤트 바인딩
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // 2. SLIDE 2: 약속 토글 기능
+        function togglePromise(id) {
+            const card = document.getElementById(`promise-${id}`);
+            const check = document.getElementById(`promise-check-${id}`);
+            
+            if (card.classList.contains('border-brand-lime')) {
+                card.classList.remove('border-brand-lime', 'bg-brand-lime/5');
+                card.classList.add('border-neutral-800', 'bg-black/40');
+                check.innerHTML = '';
+                check.classList.remove('bg-brand-lime', 'border-brand-lime');
+                check.classList.add('border-neutral-600');
+            } else {
+                card.classList.add('border-brand-lime', 'bg-brand-lime/5');
+                card.classList.remove('border-neutral-800', 'bg-black/40');
+                check.innerHTML = '<i class="fa-solid fa-check text-black font-bold"></i>';
+                check.classList.add('bg-brand-lime', 'border-brand-lime');
+                check.classList.remove('border-neutral-600');
+            }
+        }
+
+        // 3. SLIDE 3: LLM 확률 예측 시뮬레이터 실행 로직
+        function predictNext(selectedWord, probability) {
+            // 단어 반영
+            document.getElementById('sim-text').innerText = selectedWord;
+            
+            // 확률 바 초기화 후 값 기입 애니메이션 구현
+            document.getElementById('bar-intern').style.width = '0%';
+            document.getElementById('bar-genius').style.width = '0%';
+            document.getElementById('bar-toy').style.width = '0%';
+            
+            document.getElementById('pct-intern').innerText = '0.0%';
+            document.getElementById('pct-genius').innerText = '0.0%';
+            document.getElementById('pct-toy').innerText = '0.0%';
+            
+            setTimeout(() => {
+                document.getElementById('bar-intern').style.width = '94.2%';
+                document.getElementById('bar-genius').style.width = '4.3%';
+                document.getElementById('bar-toy').style.width = '1.5%';
+                
+                document.getElementById('pct-intern').innerText = '94.2%';
+                document.getElementById('pct-genius').innerText = '4.3%';
+                document.getElementById('pct-toy').innerText = '1.5%';
+                
+                // 가이드 라인 상세 문구 보이기
+                document.getElementById('sim-explanation').classList.remove('opacity-0');
+                
+                if (selectedWord === '인턴이다') {
+                    document.getElementById('sim-explanation').innerHTML = `
+                        <p class="text-brand-lime font-bold mt-1">
+                            <i class="fa-solid fa-circle-check mr-1"></i> 올바른 선택입니다! AI 모델은 데이터 분석 결과 '유능한 인턴이다'라는 문맥의 조합 확률을 무려 94.2%로 산출하여 우선 출력했습니다.
+                        </p>
+                    `;
+                } else {
+                    document.getElementById('sim-explanation').innerHTML = `
+                        <p class="text-amber-500 font-semibold mt-1">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> 작동 가능하나, 현저히 낮은 확률분포(${probability}%)입니다. AI는 통계상 가장 신뢰도 높은 최선의 토큰 배열을 채택해 나갑니다.
+                        </p>
+                    `;
+                }
+            }, 100);
+        }
+
+        // 4. SLIDE 6 (도구 비교): 탭 전환 메커니즘
+        function switchToolTab(tool) {
+            const btnClaude = document.getElementById('btn-tab-claude');
+            const btnChatgpt = document.getElementById('btn-tab-chatgpt');
+            const btnGemini = document.getElementById('btn-tab-gemini');
+            
+            // 클래스 초기화
+            [btnClaude, btnChatgpt, btnGemini].forEach(b => {
+                b.className = "flex items-center gap-4 p-4 rounded-xl text-left border-2 border-neutral-800 bg-black/40 hover:border-neutral-700 transition-all";
+                b.querySelector('p').className = "font-bold text-neutral-300";
+                b.querySelector('span').className = "text-xs text-neutral-500 font-medium";
+            });
+            
+            const detail = document.getElementById('tool-detail-content');
+            const summary = document.getElementById('tool-summary-footer');
+            
+            if (tool === 'claude') {
+                btnClaude.className = "flex items-center gap-4 p-4 rounded-xl text-left border-2 border-brand-lime bg-brand-lime/5 transition-all";
+                btnClaude.querySelector('p').className = "font-bold text-slate-100";
+                btnClaude.querySelector('span').className = "text-xs text-brand-lime font-medium";
+                
+                detail.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+                        <h3 class="text-2xl font-black text-brand-lime">Claude 3.5 Sonnet / Project</h3>
+                        <span class="text-xs text-neutral-400 bg-neutral-800 px-2 py-1 rounded font-mono">Anthropic</span>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed">
+                        매우 자연스러운 인간 친화적 문체를 구사하며, 공문체 작성, 안내문 생성, 민원 대답 작성 등에 최상의 성능을 냅니다. 특히 수백 페이지의 대학 학사 규정이나 분석 문서를 단숨에 넣어 해석하는 장문 요약 분야에서 타 도구를 압도합니다.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 text-xs mt-2">
+                        <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
+                            <p class="text-brand-lime font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 대표적 장점</p>
+                            <p class="text-neutral-400">구조적 보고서 기획, 매끄러운 국문 작성, 상설 업무용 Project 작업공간 제공</p>
+                        </div>
+                        <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
+                            <p class="text-amber-500 font-bold mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i> 약점 / 제약</p>
+                            <p class="text-neutral-400">자체 이미지 및 영상 생성 엔진 부재, 무료 계정 사용량 한도가 타사 대비 빡빡함</p>
+                        </div>
+                    </div>
+                `;
+                summary.className = "p-3 bg-brand-lime/10 border-l-4 border-brand-lime rounded text-xs text-brand-lime font-bold";
+                summary.innerHTML = "💡 요약: 한국어 보고서 문체 다듬기, 회의록 정리, 기획안 뼈대 작성을 위한 최고의 사무 비서";
+                
+            } else if (tool === 'chatgpt') {
+                btnChatgpt.className = "flex items-center gap-4 p-4 rounded-xl text-left border-2 border-emerald-500 bg-emerald-500/5 transition-all";
+                btnChatgpt.querySelector('p').className = "font-bold text-slate-100";
+                btnChatgpt.querySelector('span').className = "text-xs text-emerald-400 font-medium";
+                
+                detail.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+                        <h3 class="text-2xl font-black text-emerald-400">ChatGPT (GPT-4o)</h3>
+                        <span class="text-xs text-neutral-400 bg-neutral-800 px-2 py-1 rounded font-mono">OpenAI</span>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed">
+                        전 세계 사용자층이 가장 두터운 대표적 AI 비서입니다. 방대한 GPT Store 플러그인과 외부 기능을 연동하는 연동성에서 최강의 성능을 나타냅니다. 코딩, 단순 아이디어 확장, 데이터 표 분석에 이르기까지 전방위로 무난하게 우수합니다.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 text-xs mt-2">
+                        <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
+                            <p class="text-emerald-400 font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 대표적 장점</p>
+                            <p class="text-neutral-400">DALL-E3 기반 고품질 이미지 생성, 데이터 코딩 가상 샌드박스 탑재, 압도적인 무료 등급 접근성</p>
+                        </div>
+                        <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
+                            <p class="text-amber-500 font-bold mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i> 약점 / 제약</p>
+                            <p class="text-neutral-400">Claude 대비 장문 기억 용량(컨텍스트 윈도우)이 짧고 다소 규격화된 기계식 작문 투 성향</p>
+                        </div>
+                    </div>
+                `;
+                summary.className = "p-3 bg-emerald-500/10 border-l-4 border-emerald-500 rounded text-xs text-emerald-400 font-bold";
+                summary.innerHTML = "💡 요약: 전방위 다양한 기능과 이미지 생성이 필요한 범용 비서 업무에 최적";
+                
+            } else if (tool === 'gemini') {
+                btnGemini.className = "flex items-center gap-4 p-4 rounded-xl text-left border-2 border-blue-500 bg-blue-500/5 transition-all";
+                btnGemini.querySelector('p').className = "font-bold text-slate-100";
+                btnGemini.querySelector('span').className = "text-xs text-blue-400 font-medium";
+                
+                detail.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+                        <h3 class="text-2xl font-black text-blue-400">Gemini 1.5 Pro</h3>
+                        <span class="text-xs text-neutral-400 bg-neutral-800 px-2 py-1 rounded font-mono">Google</span>
+                    </div>
+                    <p class="text-sm text-neutral-300 leading-relaxed">
+                        구글 검색 인프라가 실시간으로 결합되어 최신 학보, 논문, 실시간 일정을 가장 정밀하게 서칭합니다. 또한 업계에서 유일하게 최대 200만 토큰의 비디오, 이미지, 텍스트 통합 분석이 가능한 혁신적인 멀티모달 최강자입니다.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 text-xs mt-2">
+                        <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
+                            <p class="text-blue-400 font-bold mb-1"><i class="fa-solid fa-circle-check mr-1"></i> 대표적 장점</p>
+                            <p class="text-neutral-400">실시간 최신 인터넷 정보 정확 수집, Google Workspace(지메일/문서) 완벽 직접 연동</p>
+                        </div>
+                        <div class="p-3 bg-black/40 border border-neutral-800 rounded-lg">
+                            <p class="text-amber-500 font-bold mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i> 약점 / 제약</p>
+                            <p class="text-neutral-400">고난이도의 프로그래밍 제어 로직이나 지침 연속 이행 시 Claude 대비 답변 정밀도 미약</p>
+                        </div>
+                    </div>
+                `;
+                summary.className = "p-3 bg-blue-500/10 border-l-4 border-blue-500 rounded text-xs text-blue-400 font-bold";
+                summary.innerHTML = "💡 요약: 구글 검색을 통한 최신 시장 조사 및 구글 에코시스템(드라이브/메일) 연동에 최고";
+            }
+        }
+
+        // 5. SLIDE 7: 지시 전후 비교 로직
+        function togglePromptContrast(type) {
+            const btnVague = document.getElementById('btn-contrast-vague');
+            const btnExpert = document.getElementById('btn-contrast-expert');
+            const promptBox = document.getElementById('contrast-prompt-box');
+            const outputBox = document.getElementById('contrast-output-box');
+
+            if (type === 'vague') {
+                btnVague.className = "px-2.5 py-1 bg-brand-lime text-black text-[10px] font-bold rounded";
+                btnExpert.className = "px-2.5 py-1 bg-neutral-800 text-neutral-400 text-[10px] font-bold rounded";
+                
+                promptBox.className = "p-2.5 bg-neutral-900 border-l-4 border-red-500 text-neutral-300";
+                promptBox.innerHTML = `<strong>[초보 지시]</strong> "수강신청 안내문 써줘."`;
+                
+                outputBox.innerHTML = `[AI 답변]<br>
+                수강신청 절차를 다음과 같이 공지합니다.<br>
+                1. 수강신청 사이트에 로그인합니다.<br>
+                2. 수강하고자 하는 과목의 학수번호를 입력하고 신청을 누릅니다.<br>
+                3. 정해진 수강신청 완료 여부를 확인하십시오.`;
+            } else {
+                btnVague.className = "px-2.5 py-1 bg-neutral-800 text-neutral-400 text-[10px] font-bold rounded";
+                btnExpert.className = "px-2.5 py-1 bg-brand-lime text-black text-[10px] font-bold rounded";
+                
+                promptBox.className = "p-2.5 bg-neutral-900 border-l-4 border-brand-lime text-neutral-300";
+                promptBox.innerHTML = `<strong>[RCTF 결합 지시]</strong><br>
+                너는 대학 학사지원팀 10년 차 직원이야.<br>
+                다음 주 계절학기 수강신청 절차를 신입생 타겟으로 쉽게 공지해줘.<br>
+                구성은 '기간 - 3단계 신청법 - 유의사항' 순서로 정중한 어조로 작성해줘.`;
+                
+                outputBox.innerHTML = `[AI 답변]<br>
+                <strong>📢 2026학년도 하계 계절학기 신입생 수강신청 가이드</strong><br><br>
+                신입생 여러분의 학업을 돕고자 수강신청 핵심 절차를 친절히 안내해 드립니다.<br><br>
+                <strong>■ 수강신청 기간</strong>: 2026. 07. 18(토) ~ 07. 21(화) 매일 10:00 ~ 17:00<br>
+                <strong>■ 3단계 신청 방법</strong><br>
+                1) 수강신청 공식 웹 및 모바일 앱 접속 후 로그인<br>
+                2) 개설 과목 조회 및 희망 과목 장바구니 사전 클릭 매칭<br>
+                3) 수강신청 본 전송 버튼 입력 후 최종 내역 보관 확인<br><br>
+                <strong>⚠️ 필독 유의사항</strong><br>
+                - 수강인원이 채워지지 않은 전공필수는 자동 취소될 수 있습니다.<br>
+                - 상세 문의: 학사지원실 (051-320-1234)`;
+            }
+        }
+
+        // 6. SLIDE 9: RCTF 프롬프트 빌더 갱신 로직
+        function updateRctfOutput() {
+            const role = document.getElementById('rctf-role').value;
+            const context = document.getElementById('rctf-context').value;
+            const task = document.getElementById('rctf-task').value;
+            const format = document.getElementById('rctf-format').value;
+            
+            const prompt = `[역할] 너는 ${role}이다.
+            
+[맥락] 지금 상황은 ${context}이다.
+
+[임무/목표] 주된 대상 학생을 염두에 두고 ${task}을(를) 완수하라.
+
+[형식] 최종 답변 규격은 ${format}에 따라 구성해줘.`;
+            
+            document.getElementById('rctf-output').innerText = prompt;
+        }
+
+        // 글로벌 토스트 알림 가동 함수
+        function triggerToast(message) {
+            const toast = document.getElementById('global-toast');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-2');
+            }, 2500);
+        }
+
+        // 복사하기 기능 (document.execCommand 사용)
+        function copyRctfPrompt() {
+            const outputText = document.getElementById('rctf-output').innerText;
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = outputText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                document.execCommand('copy');
+                const btnText = document.getElementById('copy-btn-text');
+                btnText.innerText = "복사 완료!";
+                triggerToast("프롬프트가 클립보드에 무사히 복사되었습니다!");
+                setTimeout(() => {
+                    btnText.innerText = "복사하기";
+                }, 2000);
+            } catch (err) {
+                console.error("클립보드 복사 실패: ", err);
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // 7. SLIDE 10: 시스템 프롬프트 설명 전환 기구
+        function showSystemElement(id) {
+            // 버튼 디자인 초기화
+            for (let i = 1; i <= 6; i++) {
+                const btn = document.getElementById(`sys-btn-${i}`);
+                btn.className = "p-3 bg-neutral-900/60 border border-neutral-800 text-slate-100 rounded-xl text-left hover:border-neutral-700 transition-all";
+                btn.querySelector('p').className = "font-bold text-neutral-300";
+                btn.querySelector('span').className = "text-[10px] text-neutral-500";
+            }
+            
+            // 현재 클릭된 버튼 활성화
+            const activeBtn = document.getElementById(`sys-btn-${id}`);
+            activeBtn.className = "p-3 bg-brand-lime/5 border-2 border-brand-lime text-slate-100 rounded-xl text-left hover:bg-brand-lime/10 transition-all";
+            activeBtn.querySelector('p').className = "font-extrabold text-brand-lime";
+            activeBtn.querySelector('span').className = "text-[10px] text-neutral-400";
+            
+            const titleTag = document.getElementById('sys-title-tag');
+            const title = document.getElementById('sys-title');
+            const desc = document.getElementById('sys-desc');
+            const example = document.getElementById('sys-example');
+            
+            if (id === 1) {
+                titleTag.innerText = "Identity (정체성)";
+                title.innerText = "페르소나와 직급을 뚜렷이 세팅";
+                desc.innerText = "AI에게 특정 조직 내 역할과 연차, 전문 도메인을 부여하는 단계입니다. '너는 대학 교무처 학사지원팀 10년차 베테랑 직원이다'와 같은 명확한 전제 조건이 주어지면, 전반적인 단어 선택과 상황 판단의 문맥 수준이 완전히 업그레이드됩니다.";
+                example.innerText = '"너는 OOO 대학교 학사지원팀의 10년 차 베테랑 직원인 \'학사 지원 비서\'이다."';
+            } else if (id === 2) {
+                titleTag.innerText = "Tasks (주 업무)";
+                title.innerText = "집집해서 수행해야 할 업무 영역 규정";
+                desc.innerText = "해당 비서가 상시 대화 중에 처리해 줄 2~4가지의 구체적 태스크 범위를 리스트업합니다. 업무 바운더리를 확정하면 그 이외의 엉뚱한 대답을 예방하는 훌륭한 통제 장치가 됩니다.";
+                example.innerText = '"[주 업무]\n1. 학사 안내문 초안 작성 (수강신청, 휴복학)\n2. 학생 민원 답변 초안 작성\n3. 회의 메모 요약 및 정제"';
+            } else if (id === 3) {
+                titleTag.innerText = "Rules (작동 규칙)";
+                title.innerText = "항상 해야 하는 행위와 절대 금기 사항 지시";
+                desc.innerText = "무조건 지킬 로직(예: 날짜와 학점 수치는 유저가 준 것만 쓰고, 없으면 공란으로 둘 것)과 절대 피해야 하는 위험 행동(예: 학생 개인 신상 정보를 임의로 물어보지 말 것)을 뚜렷이 명문화합니다.";
+                example.innerText = '"[규칙]\n- 규정을 임의로 지어내지 말 것.\n- 사실 관계 확인이 필요한 곳은 [규정 확인 필요] 라고 꼬리표를 달 것."';
+            } else if (id === 4) {
+                titleTag.innerText = "Tone & Manner (어조/문체)";
+                title.innerText = "대상 타겟에 최적화된 글쓰기 톤 확정";
+                desc.innerText = "매번 공문 양식으로 변환을 명령하지 않아도 되도록 정식 행정 양식의 존댓말, 교내 소식지 맞춤형 공손하고 경어적인 스타일 등 어조 표준을 정의합니다.";
+                example.innerText = '"[어조]\n공식 공문서는 격식 있는 어조로 작성하되, 학생 대상 알림톡 초안인 경우에는 이모지를 가미한 부드러운 구어체를 상시 사용한다."';
+            } else if (id === 5) {
+                titleTag.innerText = "Format (기본 출력 형식)";
+                title.innerText = "기본적인 레이아웃 형태 약정";
+                desc.innerText = "특별한 별개의 분량 가이드가 없어도 언제나 리포트 목차는 '제목, 주요 내용, 주의점, 문의처' 4단계 개조식 레이아웃으로 도출되도록 상시 규격화해 둡니다.";
+                example.innerText = '"[기본 형식]\n특별한 요청이 없으면 모든 보고문 초안은 [제목 - 본문 - 문의처] 순서로 구성하며, A4 용지 반 장 수준으로 한정해라."';
+            } else if (id === 6) {
+                titleTag.innerText = "Safety (안전장치)";
+                title.innerText = "거짓말(환각) 예방 조치 설정";
+                desc.innerText = "매우 중요한 단계입니다. 출처가 없는 규정이나 성적 데이터는 허위로 생성하지 말고 유저(교직원 또는 교수)에게 '담당자 원문 재확인 요망'이라며 정직하게 보류 표시하도록 명령을 내려 놓습니다.";
+                example.innerText = '"[안전 규칙]\n너는 사실 확인이 불가능하거나 학습 데이터에 존재하지 않는 사안에 대해서는 지어내지 말고, (담당자 직접 확인 바람)으로 비워두어야만 한다."';
+            }
+        }
+
+        // 8. SLIDE 12: 개인정보 가명화 시뮬레이션
+        function runAnonymization() {
+            const inputVal = document.getElementById('anonymize-input').value;
+            
+            // 정규식을 활용한 정밀 마스킹 (이름, 학번, 번호 교체)
+            let anonymized = inputVal;
+            anonymized = anonymized.replace(/홍길동/g, 'A학생(가명)');
+            anonymized = anonymized.replace(/20261234/g, '[학번 보안 마스킹]');
+            anonymized = anonymized.replace(/010-1234-5678/g, '[연락처 보안 마스킹]');
+            
+            const outBox = document.getElementById('anonymize-output');
+            outBox.innerText = anonymized;
+            outBox.className = "text-brand-lime font-mono whitespace-pre-line";
+            
+            document.getElementById('btn-copy-anonymized').classList.remove('hidden');
+            triggerToast("개인정보가 안전하게 가명 마스킹되었습니다!");
+        }
+
+        function restoreAnonymization() {
+            // 복원 가이드 텍스트
+            const outBox = document.getElementById('anonymize-output');
+            outBox.innerText = `학사지원팀 담당자님 안녕하십니까?
+컴퓨터공학과 2학년 홍길동(학번: 20261234) 학생입니다.
+이번 전공 필수 시험 성적이 납득되지 않아 이의 신청하려 합니다.
+제 회신 번호는 010-1234-5678 이오니 빠른 답변 부탁드립니다.`;
+            outBox.className = "text-slate-300 font-mono whitespace-pre-line";
+            document.getElementById('btn-copy-anonymized').classList.add('hidden');
+            triggerToast("데이터가 원래의 실명 상태로 복원되었습니다.");
+        }
+
+        function copyAnonymized() {
+            const outputText = document.getElementById('anonymize-output').innerText;
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = outputText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                document.execCommand('copy');
+                triggerToast("가명화 텍스트가 복사되었습니다. 안전하게 Claude에 전송하세요!");
+            } catch (err) {
+                console.error("복사 실패: ", err);
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // 9. SLIDE 13: 나의 AI 활용 시나리오 작성 가시화
+        function generateScenario() {
+            const tasks = document.getElementById('scenario-tasks').value;
+            const matching = document.getElementById('scenario-matching').value;
+            const timeSaved = document.getElementById('scenario-time').value;
+            const firstStep = document.getElementById('scenario-first').value;
+            
+            const resultBox = document.getElementById('scenario-box-output');
+            resultBox.innerHTML = `
+                <p><strong>[목표 반복 업무]</strong> <span class="text-brand-lime">${tasks}</span></p>
+                <p><strong>[배정할 AI 비서]</strong> <span class="text-brand-lime">${matching}</span></p>
+                <p><strong>[예상 업무 단축 효과]</strong> <span class="text-brand-lime">${timeSaved}</span></p>
+                <p><strong>[이번주 최우선 실천 사항]</strong> <span class="text-brand-lime">${firstStep}</span></p>
+                <div class="mt-4 p-2 bg-brand-lime/10 border border-brand-lime/20 rounded text-[11px] text-center text-slate-300">
+                    🎉 Jeong Mun-ju 교수의 'AI 비서 완벽 활용 전략 과정' 실행 계획 수립을 축하드립니다!
+                </div>
+            `;
+            triggerToast("실행 계획서 생성이 완료되었습니다!");
+        }
+
+        // 초기 빌더 자동 로드 수행
+        window.onload = function() {
+            updateRctfOutput();
+            syncThemeToggle();
+        }
+    </script>
+</body>
+</html>
