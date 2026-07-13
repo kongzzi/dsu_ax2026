@@ -72,114 +72,9 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #deff9a;
         }
-
-        /* 라이트 모드 */
-        [data-theme="light"] body {
-            background-color: #eef2f7;
-            color: #263248;
-        }
-
-        [data-theme="light"] .bg-brand-darkBg { background-color: #fbfcfe !important; }
-        [data-theme="light"] .bg-brand-panelBg { background-color: #f1f4f8 !important; }
-        [data-theme="light"] .bg-black\/60 { background-color: rgba(226, 232, 240, 0.88) !important; }
-        [data-theme="light"] .bg-black\/50 { background-color: rgba(226, 232, 240, 0.78) !important; }
-        [data-theme="light"] .bg-black\/40 { background-color: rgba(226, 232, 240, 0.66) !important; }
-        [data-theme="light"] .bg-black\/30 { background-color: rgba(226, 232, 240, 0.52) !important; }
-        [data-theme="light"] .bg-neutral-900,
-        [data-theme="light"] .bg-neutral-900\/60,
-        [data-theme="light"] .bg-neutral-900\/40 { background-color: #e9eef4 !important; }
-        [data-theme="light"] .bg-neutral-800 { background-color: #dbe3ed !important; }
-        [data-theme="light"] .bg-neutral-700 { background-color: #cbd5e1 !important; }
-
-        [data-theme="light"] .text-slate-100 { color: #182235 !important; }
-        [data-theme="light"] .text-slate-200 { color: #263248 !important; }
-        [data-theme="light"] .text-slate-300 { color: #35435a !important; }
-        [data-theme="light"] .text-slate-400 { color: #56657a !important; }
-        [data-theme="light"] .text-neutral-300 { color: #344258 !important; }
-        [data-theme="light"] .text-neutral-400 { color: #5b687b !important; }
-        [data-theme="light"] .text-neutral-500 { color: #718096 !important; }
-        [data-theme="light"] .text-neutral-600 { color: #7e8a9b !important; }
-        [data-theme="light"] .text-brand-lime { color: #47771f !important; }
-        [data-theme="light"] .text-brand-accent { color: #087a45 !important; }
-
-        [data-theme="light"] .border-neutral-900 { border-color: #dce3ec !important; }
-        [data-theme="light"] .border-neutral-800,
-        [data-theme="light"] .border-neutral-800\/80,
-        [data-theme="light"] .border-neutral-800\/60 { border-color: #d2dbe6 !important; }
-        [data-theme="light"] .border-neutral-700 { border-color: #c2cedc !important; }
-        [data-theme="light"] .border-neutral-600 { border-color: #aebccc !important; }
-        [data-theme="light"] .border-brand-lime,
-        [data-theme="light"] .border-brand-lime\/40,
-        [data-theme="light"] .border-brand-lime\/30,
-        [data-theme="light"] .border-brand-lime\/20 { border-color: rgba(93, 137, 46, 0.42) !important; }
-
-        [data-theme="light"] input,
-        [data-theme="light"] textarea,
-        [data-theme="light"] select {
-            color: #263248;
-        }
-
-        [data-theme="light"] ::-webkit-scrollbar-track { background: #e7ecf2; }
-        [data-theme="light"] ::-webkit-scrollbar-thumb { background: #b9c4d1; }
-
-        .theme-toggle {
-            position: fixed;
-            top: 18px;
-            right: 18px;
-            z-index: 60;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 13px;
-            border: 1px solid #333;
-            border-radius: 999px;
-            background: rgba(21, 21, 21, 0.92);
-            color: #e5e7eb;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            backdrop-filter: blur(12px);
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-
-        .theme-toggle:hover { transform: translateY(-2px); }
-        .theme-toggle:focus-visible {
-            outline: 3px solid rgba(222, 255, 154, 0.5);
-            outline-offset: 3px;
-        }
-
-        [data-theme="light"] .theme-toggle {
-            border-color: #d5dde8;
-            background: rgba(255, 255, 255, 0.94);
-            color: #35435a;
-            box-shadow: 0 10px 30px rgba(61, 76, 99, 0.14);
-        }
-
-        @media (max-width: 900px), (max-height: 760px) {
-            .theme-toggle {
-                top: 8px;
-                right: 8px;
-                padding: 8px 10px;
-            }
-            .theme-toggle-label { display: none; }
-        }
     </style>
-
-    <script>
-        try {
-            document.documentElement.dataset.theme = localStorage.getItem('ai1-theme') || 'dark';
-        } catch (error) {
-            document.documentElement.dataset.theme = 'dark';
-        }
-    </script>
 </head>
 <body class="h-full flex items-center justify-center text-slate-100 selection:bg-brand-lime selection:text-black">
-
-    <button id="theme-toggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="라이트 모드로 전환" aria-pressed="false">
-        <i id="theme-toggle-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
-        <span id="theme-toggle-label" class="theme-toggle-label">라이트 모드</span>
-    </button>
 
     <!-- 글로벌 토스트 알림창 (alert() 대체용 안전 설계) -->
     <div id="global-toast" class="fixed top-8 left-1/2 -translate-x-1/2 bg-neutral-900 border border-brand-lime/30 text-brand-lime text-sm font-bold px-6 py-3 rounded-2xl shadow-2xl z-50 flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none transform -translate-y-2">
@@ -360,7 +255,7 @@
             </div>
         </div>
 
-        <!-- ------------------ SLIDE 4 (NEW): 대학 AX (인공지능 전환) Before & After ------------------ -->
+        <!-- ------------------ SLIDE 4: 대학 AX (인공지능 전환) Before & After ------------------ -->
         <div id="slide-4" class="slide flex-col justify-between h-full w-full">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-extrabold text-neutral-300">1-2. 대학에서 AI는 무엇을 바꾸나요? (대학 AX)</h2>
@@ -408,7 +303,7 @@
             </div>
         </div>
 
-        <!-- ------------------ SLIDE 5 (NEW): 왜 Claude인가? ------------------ -->
+        <!-- ------------------ SLIDE 5: 왜 Claude인가? ------------------ -->
         <div id="slide-5" class="slide flex-col justify-between h-full w-full">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-extrabold text-neutral-300">1-3. 왜 대학 행정·수업 교육에 Claude인가?</h2>
@@ -463,7 +358,7 @@
             </div>
         </div>
 
-        <!-- ------------------ SLIDE 6 (Original 4): 도구 비교 (Interactive Tool Comparative Dashboard) ------------------ -->
+        <!-- ------------------ SLIDE 6: 도구 비교 (Interactive Tool Comparative Dashboard) ------------------ -->
         <div id="slide-6" class="slide flex-col justify-between h-full w-full">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-extrabold text-neutral-300">1-3. 주요 AI 도구 비교 (ChatGPT vs Gemini vs Claude)</h2>
@@ -539,7 +434,7 @@
             </div>
         </div>
 
-        <!-- ------------------ SLIDE 7 (NEW): 지시 전 vs 지시 후 비교 & 5원칙 ------------------ -->
+        <!-- ------------------ SLIDE 7: 지시 전 vs 지시 후 비교 & 5원칙 ------------------ -->
         <div id="slide-7" class="slide flex-col justify-between h-full w-full">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-extrabold text-neutral-300">2-1. 왜 내가 시키면 결과가 별로일까?</h2>
@@ -576,7 +471,7 @@
                 </div>
 
                 <!-- 우측 실제 출력 대조 인터랙티브 뷰어 -->
-                <div class="col-span-7 flex flex-col justify-between min-h-0">
+                <div class="col-span-7 flex flex-col justify-between">
                     <div class="flex justify-between items-center mb-2">
                         <span class="text-xs text-neutral-400 font-bold">실제 학생 안내장 작성 지시의 격차 체감</span>
                         <div class="flex gap-1.5">
@@ -585,8 +480,8 @@
                         </div>
                     </div>
 
-                    <!-- 터미널형 대화 출력창 -->
-                    <div class="flex-grow min-h-0 bg-black/60 border border-neutral-800 rounded-xl p-4 font-mono text-xs overflow-y-auto space-y-3">
+                    <!-- 터미널형 대화 출력창 (높이를 h-[290px]로 고정하여 레이아웃 밀림 방지 및 스크롤 자동 활성화) -->
+                    <div class="h-[290px] bg-black/60 border border-neutral-800 rounded-xl p-4 font-mono text-xs overflow-y-auto space-y-3">
                         <div id="contrast-prompt-box" class="p-2.5 bg-neutral-900 border-l-4 border-red-500 text-neutral-300">
                             <strong>[입력 지시]</strong> "수강신청 안내문 써줘."
                         </div>
@@ -611,7 +506,7 @@
             </div>
         </div>
 
-        <!-- ------------------ SLIDE 8 (Original 5): RCTF 구조화 이론 ------------------ -->
+        <!-- ------------------ SLIDE 8: RCTF 구조화 이론 ------------------ -->
         <div id="slide-8" class="slide flex-col justify-between h-full w-full">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-extrabold text-neutral-300">2-3. 프롬프트의 4가지 완벽한 핵심 재료 (RCTF)</h2>
@@ -626,7 +521,7 @@
                         AI에게 페르소나와 전문적인 배경 지식을 주입하여 답변의 심도를 조율합니다.
                     </p>
                     <div class="bg-black/40 p-2 rounded text-[11px] text-neutral-300 font-mono">
-                        "대학 교무처 학사관리 10년차 담당자야"
+                        "대학 교무처 학사지원팀 10년차 베테랑 직원"
                     </div>
                 </div>
 
@@ -637,7 +532,7 @@
                         현재 직면한 비즈니스적 상황이나 대상 독자, 예외 정보 등의 배경을 알려줍니다.
                     </p>
                     <div class="bg-black/40 p-2 rounded text-[11px] text-neutral-300 font-mono">
-                        "작년에 절차를 몰라 놓친 신입생들이 많았어"
+                        "성적공시후 매년 급증하여 이의신청 건수가 급증하여 행정마비"
                     </div>
                 </div>
 
@@ -659,7 +554,7 @@
                         글자 수 한도, 톤앤매너, 레이아웃 규격, 표 형태 여부 등을 구체화합니다.
                     </p>
                     <div class="bg-black/40 p-2 rounded text-[11px] text-neutral-300 font-mono">
-                        "부드러운 존댓말, 개조식, 3단계 절차로 표현"
+                        "부드러운 존댓말, 개조식, [기간/방법/주의사항] 3단계"
                     </div>
                 </div>
             </div>
@@ -670,7 +565,7 @@
             </div>
         </div>
 
-        <!-- ------------------ SLIDE 9 (Original 6): RCTF 프롬프트 빌더 (Highly Interactive Tool) ------------------ -->
+        <!-- ------------------ SLIDE 9: RCTF 프롬프트 빌더 (Highly Interactive Tool) ------------------ -->
         <div id="slide-9" class="slide flex-col justify-between h-full w-full">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-extrabold text-neutral-300">2-3. 즉시 복사해 쓸 수 있는 RCTF 만능 생성기</h2>
@@ -723,7 +618,7 @@
             </div>
         </div>
 
-        <!-- ------------------ SLIDE 10 (Original 7): 시스템 프롬프트 6대 설계 요소 ------------------ -->
+        <!-- ------------------ SLIDE 10: 시스템 프롬프트 6대 설계 요소 ------------------ -->
         <div id="slide-10" class="slide flex-col justify-between h-full w-full">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-extrabold text-neutral-300">3-2. 시스템 프롬프트 구성 6대 필수 요소</h2>
@@ -785,7 +680,7 @@
             </div>
         </div>
 
-        <!-- ------------------ SLIDE 11 (NEW): Claude Project란 무엇인가? ------------------ -->
+        <!-- ------------------ SLIDE 11: Claude Project란 무엇인가? ------------------ -->
         <div id="slide-11" class="slide flex-col justify-between h-full w-full">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-extrabold text-neutral-300">4-1. Claude Project - 내 비서에게 가상 사무실 차려주기</h2>
@@ -844,7 +739,7 @@
             </div>
         </div>
 
-        <!-- ------------------ SLIDE 12 (Original 8): 개인정보 가명화 워크플로우 실습 (Highly Interactive Tool) ------------------ -->
+        <!-- ------------------ SLIDE 12: 개인정보 가명화 워크플로우 실습 (Highly Interactive Tool) ------------------ -->
         <div id="slide-12" class="slide flex-col justify-between h-full w-full">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-extrabold text-neutral-300">4-2. 실습전용: 안전한 가명화(De-identification) 자동화 워크플로우</h2>
@@ -907,7 +802,7 @@
             </div>
         </div>
 
-        <!-- ------------------ SLIDE 13 (Original 9): 나의 AI 활용 시나리오 (Interactive Planner) ------------------ -->
+        <!-- ------------------ SLIDE 13: 나의 AI 활용 시나리오 (Interactive Planner) ------------------ -->
         <div id="slide-13" class="slide flex-col justify-between h-full w-full">
             <div class="flex justify-between items-center">
                 <h2 class="text-2xl font-extrabold text-neutral-300">4-3. 나만의 생성형 AI 내일부터 쓸 실행 계획 수립</h2>
@@ -970,7 +865,7 @@
             </div>
         </div>
 
-        <!-- ------------------ SLIDE 14 (Original 10): Q&A 및 안전수칙 서약 (Conclusion) ------------------ -->
+        <!-- ------------------ SLIDE 14: Q&A 및 안전수칙 서약 (Conclusion) ------------------ -->
         <div id="slide-14" class="slide flex-col justify-between h-full w-full">
             <div class="flex justify-between items-center">
                 <span class="text-xs tracking-widest text-brand-lime font-mono font-bold uppercase bg-brand-lime/10 px-3 py-1 rounded-full border border-brand-lime/20">Final Session</span>
@@ -982,10 +877,18 @@
                     <h1 class="text-7xl font-black text-brand-lime urbanist">Q & A</h1>
                     <h3 class="text-2xl font-bold text-slate-200">생성형 AI와 함께하는 업무 혁신</h3>
                     <p class="text-sm text-neutral-400 leading-relaxed">
-                        실습 및 Claude 활용 관련 궁금한 부분을 자유롭게 질문해 주십시오. 1:1 맞춤형 컨설팅 피드백으로 궁금증을 완벽히 해결해 드립니다.
+                        실습 및 Claude 활용 관련 궁금한 부분을 자유롭게 질문해 주십시오. 1:1 맞춤형 피드백으로 궁금증을 완벽히 해결해 드립니다.
                     </p>
-                    <div class="flex items-center gap-3 text-xs text-neutral-400">
-                        <span class="bg-neutral-800 px-3 py-1.5 rounded-md"><i class="fa-solid fa-envelope mr-1 text-brand-lime"></i> mj.jeong@dongseo.ac.kr</span>
+                    <div class="p-3 bg-brand-panelBg border border-neutral-800 rounded-xl space-y-1.5">
+                        <p class="text-xs text-brand-lime font-bold"><i class="fa-solid fa-calendar-days mr-1.5"></i> 다음 과정 사전 예약 안내 (8월 과정)</p>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
+                            <strong>8월 4일(화) 14:00~18:00</strong><br>
+                            「AI로 문서·자료·콘텐츠를 빠르게 만드는 실전 AX 워크플로우」 - Claude·NotebookLM을 결합하여 가동 중인 비서들을 상호 자동화하는 초연결 실전 코스
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5 text-xs text-neutral-400">
+                        <span class="bg-neutral-800 px-3 py-1.5 rounded-md flex items-center gap-1.5"><i class="fa-solid fa-envelope text-brand-lime"></i> mjlunar@gdsu.ac.kr</span>
+                        <span class="bg-neutral-800 px-3 py-1.5 rounded-md flex items-center gap-1.5"><i class="fa-solid fa-envelope text-brand-lime"></i> mayfour@gmail.com</span>
                     </div>
                 </div>
 
@@ -1014,7 +917,7 @@
                 </div>
             </div>
 
-            <!-- 하단 푸터 (영문명 일관 적용) -->
+            <!-- 하단 푸터 -->
             <div class="flex justify-between items-end border-t border-neutral-800 pt-4">
                 <span class="text-xs text-neutral-500">© 2026 Jeong Mun-ju. All rights reserved.</span>
                 <span class="text-xs text-neutral-400 font-bold">동서대학교 소프트웨어융합대학 초빙교수 정문주</span>
@@ -1057,34 +960,6 @@
     <script>
         let currentSlide = 1;
         const totalSlides = 14;
-
-        // 화면 테마 전환 및 사용자 선택 저장
-        function syncThemeToggle() {
-            const isLight = document.documentElement.dataset.theme === 'light';
-            const button = document.getElementById('theme-toggle');
-            const icon = document.getElementById('theme-toggle-icon');
-            const label = document.getElementById('theme-toggle-label');
-
-            if (!button || !icon || !label) return;
-
-            icon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-            label.innerText = isLight ? '다크 모드' : '라이트 모드';
-            button.setAttribute('aria-label', isLight ? '다크 모드로 전환' : '라이트 모드로 전환');
-            button.setAttribute('aria-pressed', String(isLight));
-        }
-
-        function toggleTheme() {
-            const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-            document.documentElement.dataset.theme = nextTheme;
-
-            try {
-                localStorage.setItem('ai1-theme', nextTheme);
-            } catch (error) {
-                // 저장이 제한된 환경에서도 현재 페이지의 테마 전환은 유지합니다.
-            }
-
-            syncThemeToggle();
-        }
 
         // 1. 슬라이드 내비게이션 메커니즘
         function showSlide(index) {
@@ -1416,7 +1291,7 @@
                 example.innerText = '"너는 OOO 대학교 학사지원팀의 10년 차 베테랑 직원인 \'학사 지원 비서\'이다."';
             } else if (id === 2) {
                 titleTag.innerText = "Tasks (주 업무)";
-                title.innerText = "집집해서 수행해야 할 업무 영역 규정";
+                title.innerText = "집중해서 수행해야 할 업무 영역 규정";
                 desc.innerText = "해당 비서가 상시 대화 중에 처리해 줄 2~4가지의 구체적 태스크 범위를 리스트업합니다. 업무 바운더리를 확정하면 그 이외의 엉뚱한 대답을 예방하는 훌륭한 통제 장치가 됩니다.";
                 example.innerText = '"[주 업무]\n1. 학사 안내문 초안 작성 (수강신청, 휴복학)\n2. 학생 민원 답변 초안 작성\n3. 회의 메모 요약 및 정제"';
             } else if (id === 3) {
@@ -1511,7 +1386,6 @@
         // 초기 빌더 자동 로드 수행
         window.onload = function() {
             updateRctfOutput();
-            syncThemeToggle();
         }
     </script>
 </body>
